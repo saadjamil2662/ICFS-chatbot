@@ -393,10 +393,9 @@
       "id": "loc-001",
       "category": "Location, Entry & Timings",
       "question": "What are the public counter timings?",
-      "answer": "Counter timing details were not fully confirmed in source material and should be verified with the specific branch before being told to a customer as fact. (Raw notes suggest something like a morning session Monday-Thursday and a shorter session Friday, but the exact hours were recorded illegibly -- do not state exact hours until confirmed.)",
-      "source_document": "Price_bond_BSC.xlsx",
-      "verified": false,
-      "needs_field_verification": true
+      "answer": "Monday to Thursday: 9:00 a.m. to 1:30 / 2:00 p.m. Friday: 9:00 a.m. to 1:00 p.m.",
+      "source_document": "Provided directly",
+      "verified": true
     },
     {
       "id": "counter-001",
