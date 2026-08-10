@@ -14,13 +14,13 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # LLM Configuration
-CHAT_MODEL_NAME = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite")
+CHAT_MODEL_NAME = os.getenv("MODEL_NAME", "gemini-2.5-flash")
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 # Retrieval Configuration
 # Since the KB is small (43 docs) and Gemini Flash has a 1M token window, 
 # we retrieve all documents (k=50) to prevent FAISS from missing keywords.
-RETRIEVAL_TOP_K = 50
+RETRIEVAL_TOP_K = 6
 RETRIEVAL_THRESHOLD = 0.0
 
 # Paths
