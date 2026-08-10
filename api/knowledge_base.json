@@ -1,0 +1,567 @@
+{
+  "_meta": {
+    "description": "Consolidated, conflict-resolved knowledge base for the SBP BSC Prize Bonds customer-facilitation chatbot. Built from: Prize_Bond_QnA_Reference.pdf, ICFS_Verified_Data_Reference.pdf, Succession_Case_Documentation.pdf, and Price_bond_BSC.xlsx (raw draft, partially superseded).",
+    "authoritative_source_order": [
+      "ICFS_Verified_Data_Reference (highest authority - fact-checked, includes correction log)",
+      "Prize_Bond_QnA_Reference (customer-facing phrasing, second authority)",
+      "Succession_Case_Documentation (only source for succession procedure)",
+      "Price_bond_BSC.xlsx (lowest authority - raw draft; only used where not superseded, see excluded_entries)"
+    ],
+    "known_unresolved_conflict": {
+      "field": "Premium Prize Bond bi-annual profit rate",
+      "xlsx_value": "2.92%",
+      "verified_value": "2.71%",
+      "resolution": "Used 2.71% (ICFS_Verified_Data_Reference) as ground truth. This figure is set by periodic Finance Division notification and WILL drift out of date. Every entry that states it carries needs_periodic_recheck: true — the bot must hedge and, ideally, this value should be swapped for a live lookup rather than a static fact in production.",
+      "action_item_for_engineering": "Do not silently trust either number long-term. Wire this field to a config value or admin-editable source, not a hardcoded string in a prompt."
+    }
+  },
+
+  "entries": [
+    {
+      "id": "ppb-001",
+      "category": "Premium Prize Bond",
+      "question": "What is a premium prize bond?",
+      "answer": "A national savings scheme where the investor can earn prize money as well as periodic profit. The bond is registered in the investor's name (unlike bearer prize bonds).",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-002",
+      "category": "Premium Prize Bond",
+      "question": "What denominations of Premium Prize Bonds exist?",
+      "answer": "Rs.25,000, Rs.40,000 and Rs.100,000 are permitted under Rule 5 of the Premium Prize Bonds (Registered) Rules, 2017. Presently only Rs.25,000 and Rs.40,000 are actually in circulation; Rs.100,000 is rules-permitted but not yet issued.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true,
+      "note": "Corrects a copy-paste error in the raw xlsx draft, where this question was answered with the profit-rate answer instead."
+    },
+    {
+      "id": "ppb-003",
+      "category": "Premium Prize Bond",
+      "question": "What is the profit rate on a Premium Prize Bond?",
+      "answer": "2.71% bi-annual, paid in March and September, per Ministry of Finance notification.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true,
+      "needs_periodic_recheck": true,
+      "conflict_note": "The raw xlsx draft lists 2.92% for this same question. Treat 2.71% as current per the verified reference, but this number is revised periodically and should not be hardcoded long-term. See _meta.known_unresolved_conflict."
+    },
+    {
+      "id": "ppb-004",
+      "category": "Premium Prize Bond",
+      "question": "Why is it called 'registered' in Premium Prize Bond?",
+      "answer": "Because the bond is registered in the name of the investor -- unlike bearer National Prize Bonds, which belong to whoever holds the physical instrument.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-005",
+      "category": "Premium Prize Bond",
+      "question": "How many draws happen per year for Premium Prize Bonds?",
+      "answer": "Four quarterly prize money draws per year, plus bi-annual profit payments (separate from the draws).",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-006",
+      "category": "Premium Prize Bond",
+      "question": "Who can buy a Premium Prize Bond?",
+      "answer": "Any adult Pakistani individual, including overseas Pakistanis.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-007",
+      "category": "Premium Prize Bond",
+      "question": "How do I claim my Premium Prize Bond prize money?",
+      "answer": "No application form is required. Prize money is credited directly to the investor's registered bank account.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-008",
+      "category": "Premium Prize Bond",
+      "question": "How do I claim my Premium Prize Bond profit payment?",
+      "answer": "No application form is required. Profit is credited directly to the investor's registered bank account.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-009",
+      "category": "Premium Prize Bond",
+      "question": "Can a Premium Prize Bond be transferred to someone else?",
+      "answer": "Yes, but only between individual investors (not corporate holders), per the Premium Prize Bonds (Registered) Rules, 2017. Use Form PPB-3.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-010",
+      "category": "Premium Prize Bond",
+      "question": "Can a Premium Prize Bond be pledged?",
+      "answer": "Yes, as collateral, after a minimum 3-month holding period from first issue, under Rules 58 & 61 of the Defence Savings Certificate Rules, 1966 (applied via Rule 13 of the PPB Rules).",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-011",
+      "category": "Premium Prize Bond",
+      "question": "Is there a limit on how much I can invest or how long I can hold a Premium Prize Bond?",
+      "answer": "No limit on investment amount or tenure.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-012",
+      "category": "Premium Prize Bond",
+      "question": "How can I purchase a Premium Prize Bond?",
+      "answer": "Through cash, cheque, pay-order, or bank draft, at any SBP Banking Services Corporation (SBP BSC) office. Cheque/pay-order purchases receive a provisional receipt (Form PPB-4) pending fund realization.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-013",
+      "category": "Premium Prize Bond",
+      "question": "What documents are required to purchase a Premium Prize Bond?",
+      "answer": "Legible copy of valid CNIC (or POC for overseas Pakistanis); Account Maintenance Certificate from the investor's bank, not older than one month, showing account title, IBAN, account status, bank and branch name; tax certificate if the investor is a filer; CNIC details of the nominee. Individual and corporate applicants use different forms.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-014",
+      "category": "Premium Prize Bond",
+      "question": "Is there priority service for senior citizens or women at the counter?",
+      "answer": "Yes. Senior citizens and female applicants may approach the counter official directly without waiting in the regular queue. This is an official CDNS notice and applies across SBP BSC branches.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-015",
+      "category": "Premium Prize Bond",
+      "question": "Is a Premium Prize Bond subject to tax?",
+      "answer": "Yes. Withholding tax applies to both profit and prize money under Section 156 of the Income Tax Ordinance, 2001: 15% for filers (appearing on the Active Taxpayer List), 30% for non-filers. This is a final tax, not refundable or adjustable.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-016",
+      "category": "Premium Prize Bond",
+      "question": "Is Zakat deducted from a Premium Prize Bond?",
+      "answer": "No, Premium Prize Bonds are exempt from Zakat.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-017",
+      "category": "Premium Prize Bond",
+      "question": "What is the highest prize for a Premium Prize Bond?",
+      "answer": "Rs.40,000 denomination: first prize Rs.80,000,000 (1 winner), second prize Rs.30,000,000 (3 winners), third prize Rs.500,000 (660 winners). Rs.25,000 denomination: first prize Rs.30,000,000 (1 winner), second prize Rs.10,000,000, third prize Rs.300,000.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-018",
+      "category": "Premium Prize Bond",
+      "question": "What is the holding period before a Premium Prize Bond qualifies for a draw?",
+      "answer": "2 months from the date of purchase (confirmed for the Rs.40,000 denomination under Rule 10; treated as the general PPB holding period across denominations).",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-019",
+      "category": "Premium Prize Bond",
+      "question": "What happens if a Premium Prize Bond is redeemed before a full profit cycle?",
+      "answer": "No profit is paid if the bond is redeemed before completing a full 6-month cycle from issuance or from the last profit due date (Rule 11 - the 'broken period' rule).",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-020",
+      "category": "Premium Prize Bond",
+      "question": "What do I do if my Premium Prize Bond is lost?",
+      "answer": "Submit Form PPB-7 (or PPB-7(A)) along with a legible FIR copy and an indemnity bond to the office of issue. A duplicate is issued at face value under a new serial number (Rule 16).",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-021",
+      "category": "Premium Prize Bond",
+      "question": "Where can a Premium Prize Bond be encashed?",
+      "answer": "Only at the original office of issue, regardless of when the bond was purchased.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "ppb-022",
+      "category": "Premium Prize Bond",
+      "question": "What's the difference between Joint Class A and Joint Class B ownership on a Premium Prize Bond?",
+      "answer": "Joint Class A: payable to both holders jointly, or to either holder only with the written consent of the other. Joint Class B: payable to either holder independently, no consent needed.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-001",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Why does the issue date of a bond matter for a prize claim?",
+      "answer": "Only bonds issued at least 2 calendar months (60 days) before the draw date are eligible to win a prize in that draw.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-002",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "How soon after a draw can a prize claim be lodged, and what is the deadline?",
+      "answer": "Usually 4-5 working days after the draw. The claim must be lodged within 6 years of the relevant draw date.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-003",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "If the same bond wins in two different draws, can both prizes be claimed together?",
+      "answer": "Yes -- claims for two separate wins can be lodged at the same time, via two separate claim applications, as long as each is within 6 years of its own draw date.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-004",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Why do large investors seem to win more often?",
+      "answer": "Larger investors hold more bonds, so their odds of winning something are higher in aggregate. Each individual bond has an equal, independent chance in any given draw, and small investors can and do win top prizes.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-005",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Is there any way to guarantee a bond will win?",
+      "answer": "No. There is always a chance of winning, but it can never be guaranteed.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-006",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Why isn't prize money paid the day after the draw?",
+      "answer": "Because of preliminary processing -- printing and distributing the list of winning bond numbers to all concerned National Savings Centers -- which typically takes 3-4 days.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-007",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "If a bond is reported lost, why isn't the prize payment simply stopped?",
+      "answer": "A prize bond is a bearer instrument -- ownership belongs to whoever physically holds it, the same as a currency note. There is no registry of individual bond ownership to check against, unlike a Premium Prize Bond.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-008",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Where can prize money be claimed, and does it depend on the amount?",
+      "answer": "Up to Rs.1,250: any National Savings Centre, authorized commercial bank branch, or SBP BSC office. Rs.1,250 up to Rs.500,000: SBP BSC or commercial bank branches. Above Rs.500,000: SBP BSC only.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-009",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What documents are needed to claim prize money on a National Prize Bond?",
+      "answer": "The prescribed claim form (available at savings.gov.pk), a photocopy of a valid CNIC, the original winning bond, and a photocopy of the bond signed by the claimant on the back. For direct credit: bank name, account title, and 24-digit IBAN.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-010",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Is there a fee to submit a prize money claim form?",
+      "answer": "No, there is no charge.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-011",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Can prize money be claimed on a damaged bond?",
+      "answer": "Yes, subject to clearance under the applicable rules for damaged/mutilated bonds.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-012",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "How is the prize bond draw conducted, and is it open to the public?",
+      "answer": "A committee constituted by the Central Directorate of National Savings holds the draw, and it is open to the general public. Winning numbers are drawn using a hand-operated draw machine, which is checked by the public before the draw starts and is operated in front of committee members and attendees.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-013",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Can members of the public attend a draw ceremony?",
+      "answer": "Yes, on production of an original CNIC.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-014",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "How many bonds are in one series?",
+      "answer": "999,999 (one less than one million).",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-015",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Where can I buy or encash a National Prize Bond?",
+      "answer": "SBP BSC field offices, National Savings Centers, or designated commercial bank branches -- in any quantity.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-016",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Is there a purchase limit on National Prize Bonds?",
+      "answer": "No limit.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-017",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What denominations of bearer National Prize Bonds currently exist?",
+      "answer": "Rs.100, Rs.200, Rs.750, and Rs.1,500. (Rs.25,000 and Rs.40,000 are Premium Prize Bonds -- registered, not bearer -- and are covered separately.)",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-018",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What is the 'shut period'?",
+      "answer": "The 2-month (60-day) window before a draw during which fresh bonds of that denomination cannot be sold by SBP or authorized institutions. Bonds can still be traded at open-market rates during this window.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-019",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What is the validity period of a National Prize Bond?",
+      "answer": "It remains valid until the scheme is officially terminated for that denomination.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-020",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "How long do I have to claim a prize after the draw?",
+      "answer": "Up to 6 years from the date of the draw.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-021",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "How much tax is deducted from a bearer bond prize?",
+      "answer": "15% for filers, 30% for non-filers, deducted at source under Section 156 of the Income Tax Ordinance, 2001. Applies to the prize money only, not the face value. Same rate regardless of draw date, and it is a final, non-adjustable tax.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-022",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "Where can I find the draw schedule or draw results?",
+      "answer": "Both are published at savings.gov.pk. The draw schedule lists draw number, place, and date; draw results (winning numbers) are posted after each draw.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-023",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What are the prize tiers for each bearer bond denomination?",
+      "answer": "Rs.100: 1st Rs.700,000 (1 winner), 2nd Rs.200,000 (3), 3rd Rs.1,000 (1,199). Rs.200: 1st Rs.750,000 (1), 2nd Rs.250,000 (5), 3rd Rs.1,250 (2,394). Rs.750: 1st Rs.1,500,000 (1), 2nd Rs.500,000 (3), 3rd Rs.9,300 (1,696). Rs.1,500: 1st Rs.3,000,000 (1), 2nd Rs.1,000,000 (3), 3rd Rs.18,500 (1,696).",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "npb-024",
+      "category": "National Prize Bonds (Bearer)",
+      "question": "What is a mismatched bond, and can it still be used?",
+      "answer": "A mismatched bond has two different alphanumeric numbers erroneously printed on it due to a printing fault. It is NOT eligible for prize money (per Notification No. F.16(3)GS-I/2004-1171, dated June 25, 2011), but it is still eligible for full face-value encashment at any of the 16 SBP BSC field offices, subject to genuineness verification.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true,
+      "note": "The correct notification date is 2011. An earlier internal draft incorrectly cited 2014 -- do not use that year."
+    },
+    {
+      "id": "loc-001",
+      "category": "Location, Entry & Timings",
+      "question": "What are the public counter timings?",
+      "answer": "Counter timing details were not fully confirmed in source material and should be verified with the specific branch before being told to a customer as fact. (Raw notes suggest something like a morning session Monday-Thursday and a shorter session Friday, but the exact hours were recorded illegibly -- do not state exact hours until confirmed.)",
+      "source_document": "Price_bond_BSC.xlsx",
+      "verified": false,
+      "needs_field_verification": true
+    },
+    {
+      "id": "counter-001",
+      "category": "Counter & Token System",
+      "question": "How do I get a token upon arrival?",
+      "answer": "From the token machine at the branch entrance.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "counter-002",
+      "category": "Counter & Token System",
+      "question": "Is there a separate counter for senior citizens or women?",
+      "answer": "No separate counter, but senior citizens and women are given priority dealing without waiting in the regular queue -- confirmed as actively followed in practice.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "counter-003",
+      "category": "Counter & Token System",
+      "question": "Which counter number handles which service?",
+      "answer": "Counter-to-service mapping was not clearly confirmed in source material (raw notes reference counters for e-KYC, small prize claims, cheque sales, premium bond sales/encashment, and national bond sales/encashment, but exact numbers were inconsistent). Needs field verification per branch before being surfaced to customers as fact.",
+      "source_document": "Price_bond_BSC.xlsx",
+      "verified": false,
+      "needs_field_verification": true
+    },
+    {
+      "id": "counter-004",
+      "category": "Counter & Token System",
+      "question": "How long is the average wait before reaching the counter?",
+      "answer": "15 to 20 minutes on an average day.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "claims-001",
+      "category": "Claim Processing & Services",
+      "question": "How long does it take to process a prize bond claim?",
+      "answer": "Same-day (direct credit or cash) for amounts up to Rs.18,500. Settlement time for amounts above that is not yet confirmed and should not be stated as a fixed number to customers until verified.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": "partial",
+      "needs_field_verification": true
+    },
+    {
+      "id": "claims-002",
+      "category": "Claim Processing & Services",
+      "question": "Can someone else submit a claim on my behalf?",
+      "answer": "No.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "claims-003",
+      "category": "Claim Processing & Services",
+      "question": "How long does it take for a bond to come back from PSPC after a genuineness check?",
+      "answer": "A minimum of 30 days.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "claims-004",
+      "category": "Claim Processing & Services",
+      "question": "What are the most common reasons a claim gets rejected at the counter?",
+      "answer": "Missing signatures (on the original bond, the photocopy, or the claim form), an invalid bond, a photocopy that doesn't exactly match the original, an incorrect account title, an incorrect IBAN, an Islamic bank account submitted for payout (not accepted -- see note below), or generally incomplete/incorrect information.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "claims-005",
+      "category": "Claim Processing & Services",
+      "question": "Can prize money or profit be paid into an Islamic bank account?",
+      "answer": "No. Islamic Banking Institution (IBI) accounts, Islamic subsidiaries, or Islamic windows of conventional banks cannot receive prize bond or Premium Prize Bond payouts. Only conventional accounts are accepted.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "lost-001",
+      "category": "Lost or Damaged Bond",
+      "question": "What should I do if my prize bond is lost, stolen, or damaged?",
+      "answer": "File an FIR and submit an indemnity bond to the relevant office. (For Premium Prize Bonds specifically, this is formalized as Form PPB-7 or PPB-7(A) with the FIR copy and indemnity bond -- see the Premium Prize Bond entries.)",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "transfer-001",
+      "category": "Transfer Ownership",
+      "question": "How do I transfer ownership of a prize bond to someone else?",
+      "answer": "Bring the bond to an SBP BSC office and submit a transfer application. (Bearer National Prize Bonds are not registered to a name and generally change hands by simple physical transfer; Premium Prize Bonds require a formal application using Form PPB-3, individual investors only.)",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "succession-001",
+      "category": "Death Case / Succession",
+      "question": "What documents are needed to start a succession claim (before the Succession Certificate is issued)?",
+      "answer": "1) Application to the Chief Manager (Islamabad) by the applicant/legal heir. 2) Copy of CNIC of both the applicant and the deceased. 3) Family Registration Certificate (FRC). 4) Death Certificate. SBP will then issue a Certificate of Investment to be submitted to NADRA as part of the succession process.",
+      "source_document": "Succession_Case_Documentation",
+      "verified": true
+    },
+    {
+      "id": "succession-002",
+      "category": "Death Case / Succession",
+      "question": "What documents are needed after NADRA issues the Succession Certificate?",
+      "answer": "The legal heir empowered by NADRA must resubmit: 1) Application to the Chief Manager (Islamabad). 2) Attested copy of CNIC of applicant and deceased. 3) FRC, with attested copies of CNIC for all members listed on it. 4) Attested Death Certificate. 5) Attested Succession Certificate. 6) Copies of the prize bonds. 7) Account Maintenance Certificate for a non-Islamic (conventional) account.",
+      "source_document": "Succession_Case_Documentation",
+      "verified": true
+    },
+    {
+      "id": "succession-003",
+      "category": "Death Case / Succession",
+      "question": "Who is legally entitled to a deceased bondholder's principal, profit, and prize money?",
+      "answer": "Legal heirs, as determined by a succession certificate issued by a competent court (per Rule 15 of the Premium Prize Bonds (Registered) Rules, 2017 for PPBs). Bearer National Prize Bonds follow the general succession process outlined above rather than a PPB-specific rule.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    },
+    {
+      "id": "succession-004",
+      "category": "Death Case / Succession",
+      "question": "Are death-case (succession) claims escalated to a senior officer, or can counter staff handle them directly?",
+      "answer": "Confirmed: regular counter staff can handle death-case claims directly -- they are not escalated to a senior officer as a matter of policy.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true,
+      "note": "This is a customer-facilitation/process policy answer, not a legal opinion. The chatbot should still make clear it is not providing legal advice on succession/inheritance matters -- point complex cases to the branch or a lawyer."
+    },
+    {
+      "id": "general-001",
+      "category": "General / Branch Practice",
+      "question": "Do all SBP BSC branches follow the same document checklist for claims?",
+      "answer": "Yes -- confirmed that other branches follow the same checklist; no branch-specific extra requirements beyond the official document list.",
+      "source_document": "Prize_Bond_QnA_Reference",
+      "verified": true
+    },
+    {
+      "id": "general-002",
+      "category": "General / Branch Practice",
+      "question": "Which cities have SBP BSC field offices that handle prize bonds?",
+      "answer": "16 offices across 15 cities: Karachi, Hyderabad, Sukkur, Quetta, Lahore, Faisalabad, Gujranwala, Bahawalpur, Sialkot, Multan, D.I. Khan, Peshawar, Islamabad, Rawalpindi, Muzaffarabad.",
+      "source_document": "ICFS_Verified_Data_Reference",
+      "verified": true
+    }
+  ],
+
+  "excluded_entries": {
+    "description": "Raw xlsx rows deliberately left out of the knowledge base above. Kept here only as a paper trail for why they were excluded -- the RAG system should NOT index this section.",
+    "items": [
+      {
+        "question": "What are the denominations of premium prize bond?",
+        "raw_answer": "Profit rate of premium prize bond is 2.92% bi-annual.",
+        "reason": "Answer/question mismatch (copy-paste error in source xlsx). Corrected in ppb-002 above."
+      },
+      {
+        "question": "Where is the SBP BSC branch located?",
+        "raw_answer": "search it on the web",
+        "reason": "Not an answer. Should be replaced with an actual branch locator link/list, not indexed as-is."
+      },
+      {
+        "question": "What are the public counter timings for dealing?",
+        "raw_answer": "01 30 mon to thurs and 01 on frid",
+        "reason": "Garbled/illegible. Represented instead as an unverified flag in loc-001."
+      },
+      {
+        "question": "Where is the counter for fresh currency notes or bond encashment?",
+        "raw_answer": "u can make your own\u2026 18-19 e-kyc, 20-21 Small prize money, 22 Sale tyhrough cheque , 26- premium sale and enchasment, 30- national sale and encash",
+        "reason": "Informal/unclear counter numbering, contains typos, reads like an internal note rather than a verified answer. Represented instead as an unverified flag in counter-003."
+      }
+    ]
+  }
+}
