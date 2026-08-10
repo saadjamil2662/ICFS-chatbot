@@ -14,7 +14,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # LLM Configuration
-CHAT_MODEL_NAME = os.getenv("MODEL_NAME", "gemini-1.5-flash")
+CHAT_MODEL_NAME = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite")
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 # Retrieval Configuration
