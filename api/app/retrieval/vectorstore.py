@@ -1,10 +1,10 @@
 import config
 import os
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 
 def get_embeddings_model():
-    return HuggingFaceEmbeddings(model_name=config.EMBEDDING_MODEL_NAME)
+    return GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
 
 def get_vectorstore():
     if not os.path.exists(config.FAISS_DB_DIR):

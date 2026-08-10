@@ -1,8 +1,8 @@
 import os
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 
-embedding_model = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+embedding_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
 vector_store = FAISS.load_local("faiss_index", embedding_model, allow_dangerous_deserialization=True)
 
 query = "What is the procedure for encashing a Premium Prize Bond in the event of a death case?"
