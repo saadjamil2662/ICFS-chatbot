@@ -1,4 +1,4 @@
-from typing import TypedDict, List, Dict, Any
+from typing import TypedDict, List, Dict, NotRequired
 from langchain_core.documents import Document
 
 class GraphState(TypedDict):
@@ -8,6 +8,8 @@ class GraphState(TypedDict):
     Attributes:
         question: question from the user
         history: conversation history
+        answer_language: language requested for a follow-up answer, if any
+        needs_question: whether a language request needs a prize bond question
         category: category classified by the LLM
         is_succession_or_legal: boolean indicating if it's a succession/legal question
         touches_unverified_data: boolean indicating if it touches unverified topics
@@ -17,6 +19,8 @@ class GraphState(TypedDict):
     """
     question: str
     history: List[dict]
+    answer_language: NotRequired[str | None]
+    needs_question: NotRequired[bool]
     category: str
     is_succession_or_legal: bool
     touches_unverified_data: bool

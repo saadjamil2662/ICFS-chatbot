@@ -2046,7 +2046,7 @@ function ChatMessage({ msg, t }) {
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0b5d3b] text-white text-sm px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap">
+        <div dir="auto" className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0b5d3b] text-white text-sm px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap">
           {msg.content}
         </div>
       </div>
@@ -2059,6 +2059,7 @@ function ChatMessage({ msg, t }) {
       </div>
       <div className="max-w-[85%]">
         <div
+          dir="auto"
           className={
             "rounded-2xl rounded-tl-sm text-sm px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap " +
             (msg.error ? "bg-red-50 text-red-700 border border-red-200" : "bg-slate-100 text-slate-800")
