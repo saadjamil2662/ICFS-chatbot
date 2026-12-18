@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   AlertCircle,
   CheckCircle2,
-  ArrowLeft,
   ArrowRight,
   Users,
   RefreshCw,
@@ -30,12 +29,6 @@ import {
   ScrollText,
   BadgeCheck,
   MessageCircleMore,
-  Star,
-  LogIn,
-  LogOut,
-  LayoutDashboard,
-  Search,
-  Lock,
   Ticket,
   ClipboardList,
   UserCheck,
@@ -559,68 +552,11 @@ const PREMIUM_PRIZES = {
 const TIER_LABEL = { first: "1st Prize", second: "2nd Prize", third: "3rd Prize" };
 
 /* ------------------------------------------------------------------ */
-/*  DEMO DATA — STAFF DASHBOARD                                        */
-/* ------------------------------------------------------------------ */
-
-const DASHBOARD_STATS = [
-  { label: "Total Complaints", value: "128", tone: "text-emerald-700", icon: ClipboardList, chip: "bg-emerald-50 text-emerald-700" },
-  { label: "Pending", value: "34", tone: "text-amber-600", icon: Clock, chip: "bg-amber-50 text-amber-600" },
-  { label: "In Progress", value: "19", tone: "text-blue-600", icon: RefreshCw, chip: "bg-blue-50 text-blue-600" },
-  { label: "Resolved", value: "75", tone: "text-emerald-700", icon: CheckCircle2, chip: "bg-emerald-50 text-emerald-700" },
-  { label: "Avg Rating", value: "4.2", tone: "text-emerald-700", star: true, icon: Star, chip: "bg-amber-50 text-amber-500" },
-];
-
-const COMPLAINTS_OVER_TIME = [
-  { label: "Feb", value: 14 },
-  { label: "Mar", value: 22 },
-  { label: "Apr", value: 18 },
-  { label: "May", value: 27 },
-  { label: "Jun", value: 31 },
-  { label: "Jul", value: 17 },
-];
-
-const RATING_DISTRIBUTION = [
-  { label: "1 Star", value: 3 },
-  { label: "2 Star", value: 5 },
-  { label: "3 Star", value: 12 },
-  { label: "4 Star", value: 28 },
-  { label: "5 Star", value: 41 },
-];
-
-const SEED_COMPLAINTS = [
-  { id: "CMP-1001", name: "Ahmed Khan", email: "ahmed.khan@example.com", phone: "0300-1234567", complaint: "Bond claim not processed after 3 weeks", status: "Pending", date: "Aug 01, 2026" },
-  { id: "CMP-1002", name: "Sara Malik", email: "sara.malik@example.com", phone: "0333-9876543", complaint: "Transfer of ownership request stuck", status: "In Progress", date: "Jul 29, 2026" },
-  { id: "CMP-1003", name: "Bilal Hussain", email: "bilal.h@example.com", phone: "0321-4567890", complaint: "Lost bond duplicate process unclear", status: "Resolved", date: "Jul 26, 2026" },
-  { id: "CMP-1004", name: "Fatima Raza", email: "fatima.raza@example.com", phone: "0345-1122334", complaint: "Encashment amount incorrect", status: "Pending", date: "Jul 24, 2026" },
-  { id: "CMP-1005", name: "Usman Tariq", email: "usman.tariq@example.com", phone: "0312-5566778", complaint: "Death case succession documents rejected", status: "Resolved", date: "Jul 20, 2026" },
-];
-
-const SEED_REVIEWS = [
-  { id: "REV-2001", name: "Hina Aslam", email: "hina.aslam@example.com", rating: 5, comment: "Very smooth process, staff was helpful.", date: "Aug 02, 2026" },
-  { id: "REV-2002", name: "Kamran Shah", email: "kamran.shah@example.com", rating: 3, comment: "Took longer than expected to get a response.", date: "Jul 30, 2026" },
-  { id: "REV-2003", name: "Ayesha Noor", email: "ayesha.noor@example.com", rating: 4, comment: "Good experience overall, portal could be faster.", date: "Jul 27, 2026" },
-  { id: "REV-2004", name: "Zubair Ahmed", email: "zubair.ahmed@example.com", rating: 5, comment: "No comment provided.", date: "Jul 25, 2026" },
-];
-
-/* ------------------------------------------------------------------ */
 /*  HELPERS                                                             */
 /* ------------------------------------------------------------------ */
 
 function pkr(n) {
   return "Rs. " + Number(n).toLocaleString("en-US");
-}
-
-function Stars({ value, size = "w-4 h-4" }) {
-  return (
-    <span className="inline-flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star
-          key={i}
-          className={size + " " + (i <= value ? "fill-amber-400 text-amber-400" : "text-slate-300")}
-        />
-      ))}
-    </span>
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -2074,498 +2010,28 @@ function TaxCalculator({ breadcrumb, go }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  MINI CHARTS (no external chart library required)                   */
-/* ------------------------------------------------------------------ */
-
-function LineChartMini({ data }) {
-  const w = 560, h = 220, pad = 30;
-  const max = Math.max(...data.map((d) => d.value)) * 1.15;
-  const stepX = (w - pad * 2) / (data.length - 1);
-  const points = data.map((d, i) => {
-    const x = pad + i * stepX;
-    const y = h - pad - (d.value / max) * (h - pad * 2);
-    return { x, y, ...d };
-  });
-  const linePath = points.map((p, i) => (i === 0 ? "M" : "L") + p.x + " " + p.y).join(" ");
-  const areaPath = linePath + ` L ${points[points.length - 1].x} ${h - pad} L ${points[0].x} ${h - pad} Z`;
-
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto">
-      {[0, 0.25, 0.5, 0.75, 1].map((f, i) => (
-        <line key={i} x1={pad} x2={w - pad} y1={h - pad - f * (h - pad * 2)} y2={h - pad - f * (h - pad * 2)} stroke="#e2e8f0" strokeWidth="1" />
-      ))}
-      <path d={areaPath} fill="#0f8a52" opacity="0.1" />
-      <path d={linePath} fill="none" stroke="#0f8a52" strokeWidth="2.5" />
-      {points.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r="4" fill="#0f8a52" stroke="white" strokeWidth="1.5" />
-      ))}
-      {points.map((p, i) => (
-        <text key={i} x={p.x} y={h - 8} textAnchor="middle" fontSize="11" fill="#64748b">{p.label}</text>
-      ))}
-    </svg>
-  );
-}
-
-function BarChartMini({ data }) {
-  const w = 560, h = 220, pad = 30;
-  const max = Math.max(...data.map((d) => d.value)) * 1.15;
-  const bw = (w - pad * 2) / data.length;
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto">
-      {[0, 0.25, 0.5, 0.75, 1].map((f, i) => (
-        <line key={i} x1={pad} x2={w - pad} y1={h - pad - f * (h - pad * 2)} y2={h - pad - f * (h - pad * 2)} stroke="#e2e8f0" strokeWidth="1" />
-      ))}
-      {data.map((d, i) => {
-        const barH = (d.value / max) * (h - pad * 2);
-        const x = pad + i * bw + bw * 0.2;
-        const y = h - pad - barH;
-        return (
-          <g key={i}>
-            <rect x={x} y={y} width={bw * 0.6} height={barH} fill="#0f8a52" rx="3" />
-            <text x={x + bw * 0.3} y={h - 8} textAnchor="middle" fontSize="11" fill="#64748b">{d.label}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  STAFF: LOGIN + DASHBOARD                                            */
-/* ------------------------------------------------------------------ */
-
-function StaffLogin({ onLogin, breadcrumb, go }) {
-  const t = useT();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (email.trim().toLowerCase() === "staff@sbp.pk" && password === "123456") {
-      setError("");
-      onLogin();
-    } else {
-      setError("Invalid email or password. Try staff@sbp.pk / 123456 for this demo.");
-    }
-  };
-
-  return (
-    <div className="max-w-md mx-auto px-4 sm:px-6 py-16">
-      <Breadcrumb items={breadcrumb} onNavigate={go} />
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-8">
-        <div className="w-12 h-12 rounded-xl bg-[#0b5d3b] text-white flex items-center justify-center mb-5">
-          <Lock className="w-5 h-5" />
-        </div>
-        <h1 className="text-xl font-bold text-[#0b3b26] mb-1">{t("Staff Login")}</h1>
-        <p className="text-sm text-slate-500 mb-6">{t("Sign in to view the complaints & feedback dashboard.")}</p>
-
-        <form onSubmit={submit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">{t("Email")}</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="staff@sbp.pk"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">{t("Password")}</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
-            />
-          </div>
-
-          {error && (
-            <div className="flex items-start gap-2 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{t(error)}</span>
-            </div>
-          )}
-
-          <button type="submit" className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-medium rounded-lg py-2.5 text-sm">
-            <LogIn className="w-4 h-4" /> {t("Login")}
-          </button>
-        </form>
-
-        <p className="text-xs text-slate-400 text-center mt-5">{t("Demo credentials: staff@sbp.pk / 123456")}</p>
-      </div>
-    </div>
-  );
-}
-
-function DashboardStatCard({ s }) {
-  const t = useT();
-  const Icon = s.icon;
-  return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-xs text-slate-500">{t(s.label)}</p>
-        {Icon && (
-          <span className={"w-7 h-7 rounded-lg flex items-center justify-center shrink-0 " + (s.chip || "bg-slate-100 text-slate-500")}>
-            <Icon className="w-3.5 h-3.5" />
-          </span>
-        )}
-      </div>
-      <p className={"text-2xl font-bold flex items-center gap-1.5 " + s.tone}>
-        {s.value}
-        {s.star && <Star className="w-4 h-4 fill-amber-400 text-amber-400" />}
-      </p>
-    </div>
-  );
-}
-
-const COMPLAINT_STATUSES = ["All", "Pending", "In Progress", "Resolved"];
-
-function AdminDashboard({ onLogout, breadcrumb, go }) {
-  const t = useT();
-  const [complaintSearch, setComplaintSearch] = useState("");
-  const [reviewSearch, setReviewSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-
-  const filteredComplaints = SEED_COMPLAINTS.filter((c) => {
-    const matchesStatus = statusFilter === "All" || c.status === statusFilter;
-    const matchesSearch = (c.id + c.name + c.email + c.phone + c.complaint)
-      .toLowerCase()
-      .includes(complaintSearch.toLowerCase());
-    return matchesStatus && matchesSearch;
-  });
-  const filteredReviews = SEED_REVIEWS.filter((r) =>
-    (r.id + r.name + r.email + r.comment).toLowerCase().includes(reviewSearch.toLowerCase())
-  );
-
-  const statusStyle = {
-    Pending: "bg-amber-100 text-amber-700",
-    "In Progress": "bg-blue-100 text-blue-700",
-    Resolved: "bg-emerald-100 text-emerald-700",
-  };
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <Breadcrumb items={breadcrumb} onNavigate={go} />
-      <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-lg bg-[#0b5d3b] text-white flex items-center justify-center">
-            <LayoutDashboard className="w-5 h-5" />
-          </div>
-          <h1 className="text-2xl font-bold text-[#0b3b26]">{t("Admin Dashboard")}</h1>
-        </div>
-        <button
-          onClick={onLogout}
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-red-600 border border-slate-200 hover:border-red-200 hover:bg-red-50 rounded-lg px-3.5 py-2 transition-colors"
-        >
-          <LogOut className="w-4 h-4" /> {t("Log out")}
-        </button>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
-        {DASHBOARD_STATS.map((s) => <DashboardStatCard key={s.label} s={s} />)}
-      </div>
-
-      <div className="grid lg:grid-cols-2 gap-6 mb-8">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-          <h2 className="font-semibold text-[#0b3b26] mb-4">{t("Complaints Over Time")}</h2>
-          <LineChartMini data={COMPLAINTS_OVER_TIME} />
-        </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-          <h2 className="font-semibold text-[#0b3b26] mb-4">{t("Rating Distribution")}</h2>
-          <BarChartMini data={RATING_DISTRIBUTION} />
-        </div>
-      </div>
-
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm mb-8 overflow-hidden">
-        <div className="flex items-center justify-between gap-3 flex-wrap p-5 pb-0">
-          <h2 className="font-semibold text-[#0b3b26]">
-            {t("Recent Complaints")}{" "}
-            <span className="text-xs font-normal text-slate-400">({filteredComplaints.length} {t("results")})</span>
-          </h2>
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              value={complaintSearch}
-              onChange={(e) => setComplaintSearch(e.target.value)}
-              placeholder={t("Search complaints...")}
-              className="pl-8 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 w-48"
-            />
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2 px-5 pt-3">
-          {COMPLAINT_STATUSES.map((s) => (
-            <button
-              key={s}
-              onClick={() => setStatusFilter(s)}
-              className={
-                "text-xs font-medium px-3 py-1.5 rounded-full border transition-colors " +
-                (statusFilter === s
-                  ? "border-emerald-600 bg-emerald-600 text-white"
-                  : "border-slate-200 text-slate-500 hover:border-emerald-300 hover:text-emerald-700")
-              }
-            >
-              {t(s)}
-            </button>
-          ))}
-        </div>
-        <div className="overflow-x-auto p-5">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-slate-500 border-b border-slate-100">
-                <th className="pb-2 pr-4 font-medium">{t("ID")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Name")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Email")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Phone")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Complaint")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Status")}</th>
-                <th className="pb-2 font-medium">{t("Date")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredComplaints.map((c) => (
-                <tr key={c.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/70 transition-colors">
-                  <td className="py-2.5 pr-4 font-mono text-xs text-emerald-700 whitespace-nowrap">{c.id}</td>
-                  <td className="py-2.5 pr-4 font-medium text-[#0b3b26] whitespace-nowrap">{c.name}</td>
-                  <td className="py-2.5 pr-4 text-slate-600 whitespace-nowrap">{c.email}</td>
-                  <td className="py-2.5 pr-4 text-slate-600 whitespace-nowrap">{c.phone}</td>
-                  <td className="py-2.5 pr-4 text-slate-600 min-w-[14rem]">{c.complaint}</td>
-                  <td className="py-2.5 pr-4">
-                    <span className={"text-xs font-medium px-2 py-1 rounded-full " + statusStyle[c.status]}>{t(c.status)}</span>
-                  </td>
-                  <td className="py-2.5 text-slate-500 whitespace-nowrap">{c.date}</td>
-                </tr>
-              ))}
-              {filteredComplaints.length === 0 && (
-                <tr><td colSpan={7} className="py-6 text-center text-slate-400">{t("No complaints match your search.")}</td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between gap-3 flex-wrap p-5 pb-0">
-          <h2 className="font-semibold text-[#0b3b26]">
-            {t("Recent Reviews")}{" "}
-            <span className="text-xs font-normal text-slate-400">({filteredReviews.length} {t("results")})</span>
-          </h2>
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              value={reviewSearch}
-              onChange={(e) => setReviewSearch(e.target.value)}
-              placeholder={t("Search reviews...")}
-              className="pl-8 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 w-48"
-            />
-          </div>
-        </div>
-        <div className="overflow-x-auto p-5">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-slate-500 border-b border-slate-100">
-                <th className="pb-2 pr-4 font-medium">{t("ID")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Name")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Email")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Rating")}</th>
-                <th className="pb-2 pr-4 font-medium">{t("Comment")}</th>
-                <th className="pb-2 font-medium">{t("Date")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredReviews.map((r) => (
-                <tr key={r.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50/70 transition-colors">
-                  <td className="py-2.5 pr-4 font-mono text-xs text-emerald-700 whitespace-nowrap">{r.id}</td>
-                  <td className="py-2.5 pr-4 font-medium text-[#0b3b26] whitespace-nowrap">{r.name}</td>
-                  <td className="py-2.5 pr-4 text-slate-600 whitespace-nowrap">{r.email}</td>
-                  <td className="py-2.5 pr-4"><Stars value={r.rating} /></td>
-                  <td className="py-2.5 pr-4 text-slate-600 min-w-[14rem]">{r.comment}</td>
-                  <td className="py-2.5 text-slate-500 whitespace-nowrap">{r.date}</td>
-                </tr>
-              ))}
-              {filteredReviews.length === 0 && (
-                <tr><td colSpan={6} className="py-6 text-center text-slate-400">{t("No reviews match your search.")}</td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function StaffPage({ go, breadcrumb, isStaffLoggedIn, setIsStaffLoggedIn }) {
-  if (isStaffLoggedIn) {
-    return <AdminDashboard onLogout={() => setIsStaffLoggedIn(false)} breadcrumb={breadcrumb} go={go} />;
-  }
-  return <StaffLogin onLogin={() => setIsStaffLoggedIn(true)} breadcrumb={breadcrumb} go={go} />;
-}
-
-/* ------------------------------------------------------------------ */
-/*  COMPLAIN & FEEDBACK                                                 */
-/* ------------------------------------------------------------------ */
-
-function TextField({ label, type = "text", value, onChange, placeholder, textarea, rows = 4 }) {
-  const t = useT();
-  const common = "w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500";
-  return (
-    <div>
-      <label className="block text-sm font-medium text-slate-700 mb-1.5">{t(label)}</label>
-      {textarea ? (
-        <textarea value={value} onChange={onChange} placeholder={t(placeholder)} rows={rows} className={common + " resize-y"} />
-      ) : (
-        <input type={type} value={value} onChange={onChange} placeholder={t(placeholder)} className={common} />
-      )}
-    </div>
-  );
-}
-
-function StarInput({ label, value, onChange }) {
-  const t = useT();
-  const [hover, setHover] = useState(0);
-  return (
-    <div>
-      <label className="block text-sm font-medium text-slate-700 mb-1.5">{t(label)}</label>
-      <div className="flex items-center gap-1.5">
-        {[1, 2, 3, 4, 5].map((i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => onChange(i)}
-            onMouseEnter={() => setHover(i)}
-            onMouseLeave={() => setHover(0)}
-            className="p-0.5"
-            aria-label={`${i} star`}
-          >
-            <Star className={"w-6 h-6 transition-colors " + ((hover || value) >= i ? "fill-amber-400 text-amber-400" : "text-slate-300")} />
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ComplaintForm() {
-  const t = useT();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", complaint: "" });
-  const [submitted, setSubmitted] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
-        <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-[#0b3b26] mb-1">{t("Complaint submitted")}</h2>
-        <p className="text-sm text-slate-500 mb-5">
-          {t("Thanks")}{form.name ? ", " + form.name : ""} — {t("our team will follow up by email or phone.")}
-        </p>
-        <button
-          onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", complaint: "" }); }}
-          className="text-sm font-medium text-emerald-700 hover:underline"
-        >
-          {t("Submit another complaint")}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
-      <h2 className="text-lg font-bold text-emerald-700 mb-6">{t("Submit a Complaint")}</h2>
-      <form onSubmit={submit} className="space-y-5">
-        <TextField label="Full Name" placeholder="e.g. Ahmed Khan" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <TextField label="Email" type="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <TextField label="Phone Number" placeholder="03xx-xxxxxxx" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-        <TextField label="Complaint" textarea placeholder="Describe your issue in detail" value={form.complaint} onChange={(e) => setForm({ ...form, complaint: e.target.value })} />
-        <button type="submit" className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-medium rounded-lg px-5 py-2.5 text-sm">
-          {t("Submit Complaint")}
-        </button>
-      </form>
-    </div>
-  );
-}
-
-function ReviewForm() {
-  const t = useT();
-  const [form, setForm] = useState({ name: "", email: "", service: 0, response: 0, overall: 0, comment: "" });
-  const [submitted, setSubmitted] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
-        <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-[#0b3b26] mb-1">{t("Review submitted")}</h2>
-        <p className="text-sm text-slate-500 mb-5">{t("Thanks for your feedback")}{form.name ? ", " + form.name : ""}!</p>
-        <button
-          onClick={() => { setSubmitted(false); setForm({ name: "", email: "", service: 0, response: 0, overall: 0, comment: "" }); }}
-          className="text-sm font-medium text-emerald-700 hover:underline"
-        >
-          {t("Leave another review")}
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
-      <h2 className="text-lg font-bold text-emerald-700 mb-6">{t("Leave a Review")}</h2>
-      <form onSubmit={submit} className="space-y-5">
-        <TextField label="Full Name" placeholder="e.g. Ahmed Khan" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <TextField label="Email" type="email" placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <StarInput label="Service Quality" value={form.service} onChange={(v) => setForm({ ...form, service: v })} />
-        <StarInput label="Response Time" value={form.response} onChange={(v) => setForm({ ...form, response: v })} />
-        <StarInput label="Overall Experience" value={form.overall} onChange={(v) => setForm({ ...form, overall: v })} />
-        <TextField label="Comment (optional)" textarea rows={3} placeholder="Tell us more about your experience" value={form.comment} onChange={(e) => setForm({ ...form, comment: e.target.value })} />
-        <button type="submit" className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-medium rounded-lg px-5 py-2.5 text-sm">
-          {t("Submit Review")}
-        </button>
-      </form>
-    </div>
-  );
-}
-
 function FeedbackPage({ breadcrumb, go }) {
   const t = useT();
-  const [mode, setMode] = useState(null); // null | 'complaint' | 'review'
-
-  if (mode === null) {
-    return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-        <Breadcrumb items={breadcrumb} onNavigate={go} />
-        <SectionHeading title="Complain & Feedback" subtitle="Tell us what happened, or share how your visit went." />
-        <div className="grid sm:grid-cols-2 gap-5">
-          <OptionCard icon={AlertCircle} title="Submit a Complaint" summary="Report an issue with a service, request, or counter visit." onClick={() => setMode("complaint")} />
-          <OptionCard icon={Star} title="Leave a Review / Feedback" summary="Rate your experience and help us improve." onClick={() => setMode("review")} />
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="max-w-xl mx-auto px-4 sm:px-6 py-14">
-      <Breadcrumb items={[...breadcrumb, { label: mode === "complaint" ? "Submit a Complaint" : "Leave a Review" }]} onNavigate={go} />
-      <button onClick={() => setMode(null)} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0b5d3b] hover:text-emerald-700 mb-6 transition-colors">
-        <ArrowLeft className="w-4 h-4" /> {t("Back to options")}
-      </button>
-      {mode === "complaint" ? <ComplaintForm /> : <ReviewForm />}
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+      <Breadcrumb items={breadcrumb} onNavigate={go} />
+      <SectionHeading
+        title="Complain & Feedback"
+        subtitle="Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback."
+      />
+      <a
+        href="https://www.sbp.org.pk/our-operations/consumer-protection"
+        className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-800"
+      >
+        {t("View official complaint guidance")}
+      </a>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  CHATBOT (floating placeholder)                                     */
+/*  CHATBOT                                                            */
 /* ------------------------------------------------------------------ */
 
 // Suggested starter questions shown on the empty chat state.
@@ -2600,6 +2066,12 @@ function ChatMessage({ msg, t }) {
         >
           {msg.content}
         </div>
+        {msg.unverified && (
+          <p className="mt-2 flex items-start gap-1.5 text-xs text-amber-800">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            {t("Some details may need confirmation. Check with your SBP-BSC field office.")}
+          </p>
+        )}
         {msg.sources && msg.sources.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-2">
             <span className="text-[11px] text-slate-400 flex items-center gap-1">
@@ -2647,7 +2119,10 @@ function ChatbotWidget() {
       try {
         const payload = {
           message: question,
-          history: messages.map(m => ({ role: m.role, content: m.content })).slice(-6) // Send last 6 msgs
+          history: messages
+            .filter((message) => !message.error)
+            .slice(-6)
+            .map(({ role, content }) => ({ role, content: content.slice(0, 8000) })),
         };
         const res = await fetch(chatApiUrl, {
           method: "POST",
@@ -2658,7 +2133,12 @@ function ChatbotWidget() {
         const data = await res.json();
         setMessages((m) => [
           ...m,
-          { role: "assistant", content: data.answer || "…", sources: data.sources || [] },
+          {
+            role: "assistant",
+            content: data.answer,
+            sources: data.sources,
+            unverified: data.unverified_flag,
+          },
         ]);
       } catch (e) {
         setMessages((m) => [
@@ -2666,7 +2146,7 @@ function ChatbotWidget() {
           {
             role: "assistant",
             error: true,
-            content: t("The assistant is offline right now. Please make sure the bot server is running, then try again."),
+            content: t("The assistant is temporarily unavailable. Please try again."),
           },
         ]);
       } finally {
@@ -2808,7 +2288,7 @@ function ChatbotWidget() {
             </button>
           </div>
           <p className="text-[10px] text-slate-400 text-center mt-2">
-            {t("Answers are based on official SBP-BSC Prize Bond documents.")}
+            {t("The assistant uses prize bond reference material. Please confirm current requirements with SBP-BSC.")}
           </p>
         </div>
       </aside>
@@ -2853,7 +2333,6 @@ function Header({ go, current }) {
   const [open, setOpen] = useState(false);
   const nav = [
     { key: "home", label: "Home" },
-    { key: "staff", label: "Staff" },
     { key: "feedback", label: "Complain & Feedback" },
   ];
   const isActive = (key) => key === current || (key !== "home" && current.startsWith(key));
@@ -2979,7 +2458,6 @@ export default function App() {
   const [detailKey, setDetailKey] = useState(null);
   const [journeyCategory, setJourneyCategory] = useState(null);
   const [journeyNonce, setJourneyNonce] = useState(0); // forces a fresh journey (resets its internal state)
-  const [isStaffLoggedIn, setIsStaffLoggedIn] = useState(false);
 
   const go = useCallback((target, payload) => {
     if (payload) setDetailKey(payload);
@@ -3096,17 +2574,6 @@ export default function App() {
 
     case "tax":
       content = <TaxCalculator breadcrumb={[{ label: "Home", page: "home" }, { label: "Tax Calculator" }]} go={go} />;
-      break;
-
-    case "staff":
-      content = (
-        <StaffPage
-          go={go}
-          breadcrumb={[{ label: "Home", page: "home" }, { label: "Staff" }]}
-          isStaffLoggedIn={isStaffLoggedIn}
-          setIsStaffLoggedIn={setIsStaffLoggedIn}
-        />
-      );
       break;
 
     case "feedback":

@@ -1,7 +1,17 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/faiss_index/**",
+      "excludeFiles": "{backend/data/**,backend/app/ui/**,backend/test_*.py,public/**,forms/**,node_modules/**}",
+      "maxDuration": 60
+    }
+  },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/:path(chat|health)",
       "destination": "/api/index.py"
     }
   ]

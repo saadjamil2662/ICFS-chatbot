@@ -7,11 +7,8 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
-    // The Python bot lives in ./Bot inside the web root; keep Vite's file
-    // watcher out of its venv/data so it doesn't churn or spuriously reload.
-    watch: { ignored: ["**/Bot/**"] },
-    // Forward chatbot API calls to the Python RAG backend (Flask on :8000)
-    // so the browser talks same-origin and avoids CORS.
+    // Keep chat requests same-origin in local development.
+    watch: { ignored: ["**/.venv/**"] },
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8000",

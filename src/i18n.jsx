@@ -21,6 +21,11 @@ const STORAGE_KEY = "icfs_lang";
 
 const DICT = {
   ur: {
+    "Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback.": "پرائز بانڈ کی شکایات اور آراء کے لیے اسٹیٹ بینک آف پاکستان کے سرکاری ذرائع استعمال کریں۔",
+    "View official complaint guidance": "شکایات کی سرکاری رہنمائی دیکھیں",
+    "Some details may need confirmation. Check with your SBP-BSC field office.": "کچھ تفصیلات کی تصدیق درکار ہو سکتی ہے۔ اپنے ایس بی پی بی ایس سی فیلڈ آفس سے رابطہ کریں۔",
+    "The assistant is temporarily unavailable. Please try again.": "معاون عارضی طور پر دستیاب نہیں۔ براہ کرم دوبارہ کوشش کریں۔",
+    "The assistant uses prize bond reference material. Please confirm current requirements with SBP-BSC.": "معاون پرائز بانڈ کا حوالہ جاتی مواد استعمال کرتا ہے۔ تازہ ترین تقاضوں کی تصدیق ایس بی پی بی ایس سی سے کریں۔",
     // -- Nav / chrome --
     "Home": "ہوم",
     "Staff": "عملہ",
@@ -177,9 +182,6 @@ const DICT = {
     "Email": "ای میل",
     "Password": "پاس ورڈ",
     "Login": "لاگ ان",
-    "Invalid email or password. Try staff@sbp.pk / 123456 for this demo.":
-      "غلط ای میل یا پاس ورڈ۔ اس ڈیمو کے لیے staff@sbp.pk / 123456 آزمائیں۔",
-    "Demo credentials: staff@sbp.pk / 123456": "ڈیمو تفصیلات: staff@sbp.pk / 123456",
     "Admin Dashboard": "ایڈمن ڈیش بورڈ",
     "Log out": "لاگ آؤٹ",
     "Total Complaints": "کل شکایات",
@@ -330,6 +332,11 @@ const DICT = {
   },
 
   roman: {
+    "Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback.": "Prize bond ki shikayaat aur raye ke liye State Bank of Pakistan ke sarkari zarae istemal karein.",
+    "View official complaint guidance": "Shikayaat ki sarkari rehnumai dekhein",
+    "Some details may need confirmation. Check with your SBP-BSC field office.": "Kuch tafseelat ki tasdeeq zaroori ho sakti hai. Apne SBP-BSC field office se rabta karein.",
+    "The assistant is temporarily unavailable. Please try again.": "Assistant aarzi taur par dastiyab nahin. Barah-e-karam dobara koshish karein.",
+    "The assistant uses prize bond reference material. Please confirm current requirements with SBP-BSC.": "Assistant prize bond ka hawalajati mawaad istemal karta hai. Maujooda taqazon ki tasdeeq SBP-BSC se karein.",
     // -- Nav / chrome --
     "Home": "Home",
     "Staff": "Staff",
@@ -486,9 +493,6 @@ const DICT = {
     "Email": "Email",
     "Password": "Password",
     "Login": "Login",
-    "Invalid email or password. Try staff@sbp.pk / 123456 for this demo.":
-      "Ghalat email ya password. Is demo ke liye staff@sbp.pk / 123456 try karein.",
-    "Demo credentials: staff@sbp.pk / 123456": "Demo credentials: staff@sbp.pk / 123456",
     "Admin Dashboard": "Admin Dashboard",
     "Log out": "Log out",
     "Total Complaints": "Total Complaints",
