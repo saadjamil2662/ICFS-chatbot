@@ -2454,33 +2454,50 @@ function Footer({ go }) {
 /*  APP ROOT                                                            */
 /* ------------------------------------------------------------------ */
 
-export default function App() {
-  const [page, setPage] = useState("home");
-  const [detailKey, setDetailKey] = useState(null);
-  const [journeyCategory, setJourneyCategory] = useState(null);
-  const [journeyNonce, setJourneyNonce] = useState(0); // forces a fresh journey (resets its internal state)
+const PORTAL_PAGES = new Set(["home", "premium", "national", "forms", "guidance", "tax", "feedback"]);
 
-  const go = useCallback((target, payload) => {
-    if (payload) setDetailKey(payload);
-    setPage(target);
+function readPortalRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get("page");
+  if (PORTAL_PAGES.has(page)) return { page };
+
+  const category = page === "journey" ? params.get("category") : page?.replace(/-detail$/, "");
+  if (category !== "premium" && category !== "national") return { page: "home" };
+
+  const detailKey = params.get("service");
+  const services = category === "premium" ? PREMIUM_SUB : NATIONAL_SUB;
+  if (!services.some((item) => item.key === detailKey)) return { page: category };
+
+  return { page, detailKey, journeyCategory: page === "journey" ? category : null };
+}
+
+export default function App() {
+  const [{ page, detailKey, journeyCategory }, setRoute] = useState(readPortalRoute);
+  const [journeyNonce, setJourneyNonce] = useState(0);
+
+  useEffect(() => {
+    const handlePopState = () => setRoute(readPortalRoute());
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const go = useCallback((target, service, category) => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("service");
+    url.searchParams.delete("category");
+    if (target !== "home") url.searchParams.set("page", target);
+    if (service) url.searchParams.set("service", service);
+    if (category) url.searchParams.set("category", category);
+    const current = new URL(window.location.href);
+    if (url.pathname + url.search !== current.pathname + current.search) {
+      window.history.pushState(null, "", url);
+      setRoute(readPortalRoute());
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  // Opens the static, non-interactive reference page for a service.
-  const openDetail = (category, key) => {
-    setDetailKey(key);
-    setPage(category === "premium" ? "premium-detail" : "national-detail");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Opens the guided, interactive Smart Customer Journey for a service.
-  const openJourney = (category, key) => {
-    setDetailKey(key);
-    setJourneyCategory(category);
-    setJourneyNonce((n) => n + 1);
-    setPage("journey");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const openJourney = (category, key) => go("journey", key, category);
 
   const premiumItem = PREMIUM_SUB.find((i) => i.key === detailKey);
   const nationalItem = NATIONAL_SUB.find((i) => i.key === detailKey);
@@ -2551,7 +2568,7 @@ export default function App() {
     case "journey":
       content = (
         <CustomerJourney
-          key={journeyNonce}
+          key={`${journeyCategory}/${detailKey}/${journeyNonce}`}
           category={journeyCategory}
           item={journeyItem}
           breadcrumb={[
