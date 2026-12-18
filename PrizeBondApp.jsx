@@ -292,31 +292,15 @@ const PREMIUM_SUB = [
   },
   {
     key: "claim",
-    title: "Claim Prize Money",
+    title: "Prize Money Payment",
     icon: Award,
-    summary: "Claim the prize amount won in a Premium Prize Bond draw.",
+    summary: "See how Premium Prize Bond winnings are paid.",
     intro:
-      "Winners present the winning bond through the same Token → Form → KYC → Registration → Cheque journey; the prize is authorized and credited at the final service counter.",
-    flow: [
-      ...PREMIUM_INTAKE_FLOW,
-      CHEQUE_STEP,
-      {
-        counter: "Counter 26 / 27",
-        title: "Prize authorization & payment",
-        icon: BadgeDollarSign,
-        desc: "The bond is checked against the draw result and ownership records; once cleared, the net prize amount (after withholding tax) is released.",
-        bullets: ENCASHMENT_NOTE_BULLETS,
-      },
-    ],
-    documents: [
-      "Original winning Premium Prize Bond certificate, signed twice on the back",
-      "Unexpired CNIC of the registered holder",
-      "Account Maintenance Certificate (AMC) / registered IBAN details",
-      "Duly filled Prize Money Claim Application Form",
-    ],
+      "Premium Prize Bond winnings are credited directly to the registered investor’s bank account. No prize money claim form is required.",
+    flow: [],
+    documents: [],
     notes: [
       "Withholding tax is deducted at source under Section 156 of the Income Tax Ordinance, 2001, at the Filer or Non-Filer rate.",
-      "Claims must generally be lodged within the limitation period prescribed by SBP-BSC / National Savings rules from the draw date.",
     ],
   },
   {
@@ -521,7 +505,7 @@ const FORMS = [
   { code: "PB-2", title: "Premium Prize Bonds Application Form", tag: "Premium", icon: Landmark, file: "/forms/premium-application-form.pdf" },
   { code: "PB-3", title: "Premium Prize Bonds Application Form (PPB-7)", tag: "Premium", icon: FileText, file: "/forms/premium-application-PPB-7.pdf" },
   { code: "PB-4", title: "Premium Prize Bonds — Purchase / Encashment", tag: "Premium", icon: ShoppingCart, file: "/forms/premium-purchase-encashment.pdf" },
-  { code: "PB-5", title: "Prize Money Claim Application Form (PB-23)", tag: "General", icon: Award, file: "/forms/prize-money-claim-PB-23.pdf" },
+  { code: "PB-5", title: "Prize Money Claim Application Form (PB-23)", tag: "National", icon: Award, file: "/forms/prize-money-claim-PB-23.pdf" },
   { code: "PB-6", title: "Application for Payment of Face Value of Claim (PBL-1-A)", tag: "General", icon: Receipt, file: "/forms/face-value-claim-PBL-1-A.pdf" },
   { code: "PB-7", title: "Indemnity Form (Lost / Stolen Prize Bond)", tag: "Premium", icon: FileWarning, file: "/forms/indemnity-form.pdf" },
 ];
@@ -545,7 +529,7 @@ const NATIONAL_PRIZES = {
 };
 
 const PREMIUM_PRIZES = {
-  25000: { first: { amount: 30000000, count: 1 }, second: { amount: 10000000, count: 3 }, third: { amount: 300000, count: 660 } },
+  25000: { first: { amount: 30000000, count: 2 }, second: { amount: 10000000, count: 5 }, third: { amount: 300000, count: 700 } },
   40000: { first: { amount: 80000000, count: 1 }, second: { amount: 30000000, count: 3 }, third: { amount: 500000, count: 660 } },
 };
 
@@ -834,31 +818,35 @@ function DetailPage({ item, categoryLabel, breadcrumb, go }) {
 
       <p className="text-slate-600 leading-relaxed mb-8 mt-4">{t(item.intro)}</p>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
-        <h2 className="flex items-center gap-2 font-semibold text-[#0b3b26] mb-6">
-          <ScrollText className="w-4.5 h-4.5 text-emerald-700" /> {t("Your counter journey")}
-        </h2>
-        <div>
-          {item.flow.map((s, i) => (
-            <WorkflowStep key={i} step={s} index={i} isLast={i === item.flow.length - 1} />
-          ))}
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-6 mb-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-          <h2 className="flex items-center gap-2 font-semibold text-[#0b3b26] mb-4">
-            <FileText className="w-4.5 h-4.5 text-emerald-700" /> {t("Documents required")}
+      {item.flow.length > 0 && (
+        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
+          <h2 className="flex items-center gap-2 font-semibold text-[#0b3b26] mb-6">
+            <ScrollText className="w-4.5 h-4.5 text-emerald-700" /> {t("Your counter journey")}
           </h2>
-          <ul className="space-y-2.5">
-            {item.documents.map((d, i) => (
-              <li key={i} className="flex gap-2.5 text-sm text-slate-700 leading-relaxed">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{t(d)}</span>
-              </li>
+          <div>
+            {item.flow.map((s, i) => (
+              <WorkflowStep key={i} step={s} index={i} isLast={i === item.flow.length - 1} />
             ))}
-          </ul>
+          </div>
         </div>
+      )}
+
+      <div className={`grid gap-6 mb-6${item.documents.length ? " md:grid-cols-2" : ""}`}>
+        {item.documents.length > 0 && (
+          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+            <h2 className="flex items-center gap-2 font-semibold text-[#0b3b26] mb-4">
+              <FileText className="w-4.5 h-4.5 text-emerald-700" /> {t("Documents required")}
+            </h2>
+            <ul className="space-y-2.5">
+              {item.documents.map((d, i) => (
+                <li key={i} className="flex gap-2.5 text-sm text-slate-700 leading-relaxed">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{t(d)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-6">
           <h2 className="flex items-center gap-2 font-semibold text-amber-900 mb-4">
@@ -1020,30 +1008,6 @@ const JOURNEY_CONFIG = {
             ? "Not having your bond numbers can slow down verification — check any purchase records if possible before your visit."
             : null,
       },
-    ],
-  },
-  "premium:claim": {
-    questions: [
-      CNIC_QUESTION,
-      yesNoQ(
-        "original",
-        "Do you have the original winning bond, signed twice on the back?",
-        "Original winning bond (signed twice)",
-        "Bring the original certificate and sign twice on the back before your visit."
-      ),
-      yesNoQ(
-        "holder",
-        "Is the bond registered in your name as the holder?",
-        "Registered holder / authorization",
-        "Prize claims can only be paid to the registered holder or an authorized representative."
-      ),
-      yesNoQ(
-        "amc",
-        "Do you have an Account Maintenance Certificate (AMC) or registered IBAN details?",
-        "AMC / registered IBAN details",
-        "Request an AMC from your bank, or confirm your registered IBAN details, before your visit."
-      ),
-      BANK_TYPE_QUESTION(true),
     ],
   },
   "premium:transfer": {
@@ -1667,17 +1631,11 @@ function FormsPage({ breadcrumb, go }) {
   const [notice, setNotice] = useState(null);
   const timerRef = useRef(null);
 
-  const handleDownload = (form) => {
-    // Trigger a real browser download of the PDF served from /public/forms.
-    const a = document.createElement("a");
-    a.href = form.file;
-    a.download = form.file.split("/").pop();
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
+  const handleDownload = (form) => {
     setNotice(form.code);
-    if (timerRef.current) window.clearTimeout(timerRef.current);
+    window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => setNotice(null), 4000);
   };
 
@@ -1696,7 +1654,7 @@ function FormsPage({ breadcrumb, go }) {
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-medium text-[#0b3b26] text-sm truncate">{t(f.title)}</p>
+                  <p className="font-medium text-[#0b3b26] text-sm">{t(f.title)}</p>
                   <p className="text-xs text-slate-500 mt-0.5">{t("Form")} {f.code} · {t(f.tag)}</p>
                 </div>
               </div>
@@ -1714,7 +1672,7 @@ function FormsPage({ breadcrumb, go }) {
       </div>
 
       {notice && (
-        <div className="mt-5 flex items-start gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm rounded-lg p-4">
+        <div role="status" className="mt-5 flex items-start gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm rounded-lg p-4">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{t("Your download has started. If it doesn't, check your browser's download settings.")}</span>
         </div>
@@ -1933,7 +1891,7 @@ function TaxCalculator({ breadcrumb, go }) {
                   key={tk}
                   selected={tier === tk}
                   onClick={() => { setTier(tk); setStep(5); }}
-                  sub={`${tiers[tk].count.toLocaleString("en-US")} ${t("winner(s) per draw")}`}
+                  sub={`${tiers[tk].count.toLocaleString("en-US")} ${t("prize(s) per series")}`}
                 >
                   {t(TIER_LABEL[tk])} — {pkr(tiers[tk].amount)}
                 </ChoiceButton>
@@ -2237,9 +2195,11 @@ function ChatbotWidget() {
                   <button
                     key={q}
                     onClick={() => send(q)}
+                    lang="en"
+                    dir="ltr"
                     className="block text-left text-sm text-emerald-700 bg-white border border-emerald-200 hover:bg-emerald-50 rounded-lg px-3 py-2 w-full transition-colors"
                   >
-                    {t(q)}
+                    {q}
                   </button>
                 ))}
               </div>
@@ -2466,7 +2426,9 @@ function readPortalRoute() {
 
   const detailKey = params.get("service");
   const services = category === "premium" ? PREMIUM_SUB : NATIONAL_SUB;
-  if (!services.some((item) => item.key === detailKey)) return { page: category };
+  const service = services.find((item) => item.key === detailKey);
+  if (!service) return { page: category };
+  if (!service.flow.length) return { page: `${category}-detail`, detailKey };
 
   return { page, detailKey, journeyCategory: page === "journey" ? category : null };
 }
@@ -2497,7 +2459,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  const openJourney = (category, key) => go("journey", key, category);
+  const openService = (category, key) => {
+    const items = category === "premium" ? PREMIUM_SUB : NATIONAL_SUB;
+    const item = items.find((service) => service.key === key);
+    if (item.flow.length) go("journey", key, category);
+    else go(`${category}-detail`, key);
+  };
 
   const premiumItem = PREMIUM_SUB.find((i) => i.key === detailKey);
   const nationalItem = NATIONAL_SUB.find((i) => i.key === detailKey);
@@ -2513,9 +2480,9 @@ export default function App() {
       content = (
         <ListingPage
           title="Premium Prize Bonds"
-          subtitle="Registered bonds available in Rs. 25,000 and Rs. 40,000 denominations. Choose a service below to start a guided journey."
+          subtitle="Registered bonds available in Rs. 25,000 and Rs. 40,000 denominations. Choose a service below for details."
           items={PREMIUM_SUB}
-          onSelect={(key) => openJourney("premium", key)}
+          onSelect={(key) => openService("premium", key)}
           breadcrumb={[{ label: "Home", page: "home" }, { label: "Premium Prize Bonds" }]}
           go={go}
         />
@@ -2543,7 +2510,7 @@ export default function App() {
           title="National Prize Bonds"
           subtitle="Bearer bonds available in Rs. 100, 200, 750, and 1,500 denominations. Choose a service below to start a guided journey."
           items={NATIONAL_SUB}
-          onSelect={(key) => openJourney("national", key)}
+          onSelect={(key) => openService("national", key)}
           breadcrumb={[{ label: "Home", page: "home" }, { label: "National Prize Bonds" }]}
           go={go}
         />

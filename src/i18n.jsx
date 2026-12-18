@@ -21,6 +21,10 @@ const STORAGE_KEY = "icfs_lang";
 
 const DICT = {
   ur: {
+    "Prize Money Payment": "انعامی رقم کی ادائیگی",
+    "See how Premium Prize Bond winnings are paid.": "دیکھیں کہ پریمیم پرائز بانڈ کی انعامی رقم کیسے ادا ہوتی ہے۔",
+    "Premium Prize Bond winnings are credited directly to the registered investor’s bank account. No prize money claim form is required.": "پریمیم پرائز بانڈ کی انعامی رقم رجسٹرڈ سرمایہ کار کے بینک اکاؤنٹ میں براہ راست جمع ہوتی ہے۔ انعامی رقم کے دعوے کا فارم درکار نہیں۔",
+    "Registered bonds available in Rs. 25,000 and Rs. 40,000 denominations. Choose a service below for details.": "رجسٹرڈ بانڈ 25,000 اور 40,000 روپے کی مالیت میں دستیاب ہیں۔ تفصیلات کے لیے نیچے سے سروس منتخب کریں۔",
     "Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback.": "پرائز بانڈ کی شکایات اور آراء کے لیے اسٹیٹ بینک آف پاکستان کے سرکاری ذرائع استعمال کریں۔",
     "View official complaint guidance": "شکایات کی سرکاری رہنمائی دیکھیں",
     "Some details may need confirmation. Check with your SBP-BSC field office.": "کچھ تفصیلات کی تصدیق درکار ہو سکتی ہے۔ اپنے ایس بی پی بی ایس سی فیلڈ آفس سے رابطہ کریں۔",
@@ -299,7 +303,7 @@ const DICT = {
     "Token": "ٹوکن",
     "Tax rate": "ٹیکس کی شرح",
     "Prize tiers": "انعامی درجے",
-    "winner(s) per draw": "فاتحین فی ڈرا",
+    "prize(s) per series": "انعامات فی سیریز",
     "1st Prize": "پہلا انعام",
     "2nd Prize": "دوسرا انعام",
     "3rd Prize": "تیسرا انعام",
@@ -332,6 +336,10 @@ const DICT = {
   },
 
   roman: {
+    "Prize Money Payment": "Inaami Raqam ki Adaigi",
+    "See how Premium Prize Bond winnings are paid.": "Dekhein ke Premium Prize Bond ki inaami raqam kaise ada hoti hai.",
+    "Premium Prize Bond winnings are credited directly to the registered investor’s bank account. No prize money claim form is required.": "Premium Prize Bond ki inaami raqam registered sarmaya kar ke bank account mein seedha jama hoti hai. Inaami raqam ke claim ka form zaroori nahin.",
+    "Registered bonds available in Rs. 25,000 and Rs. 40,000 denominations. Choose a service below for details.": "Registered bonds 25,000 aur 40,000 rupay mein dastiyab hain. Tafseelat ke liye neeche se service chunein.",
     "Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback.": "Prize bond ki shikayaat aur raye ke liye State Bank of Pakistan ke sarkari zarae istemal karein.",
     "View official complaint guidance": "Shikayaat ki sarkari rehnumai dekhein",
     "Some details may need confirmation. Check with your SBP-BSC field office.": "Kuch tafseelat ki tasdeeq zaroori ho sakti hai. Apne SBP-BSC field office se rabta karein.",
@@ -609,7 +617,7 @@ const DICT = {
     "Token": "Token",
     "Tax rate": "Tax rate",
     "Prize tiers": "Prize tiers",
-    "winner(s) per draw": "winners per draw",
+    "prize(s) per series": "inaam per series",
     "1st Prize": "1st Prize",
     "2nd Prize": "2nd Prize",
     "3rd Prize": "3rd Prize",
