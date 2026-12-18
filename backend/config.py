@@ -18,7 +18,7 @@ RETRIEVAL_TOP_K = 6
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 KNOWLEDGE_BASE_PATH = os.path.join(BASE_DIR, "knowledge_base.json")
-FAISS_DB_DIR = os.path.join(BASE_DIR, "faiss_index")
+VECTOR_INDEX_PATH = os.path.join(BASE_DIR, "vectors.json.gz")
 
 # Business Logic Config
 PROFIT_RATE_PPB = os.getenv("PROFIT_RATE_PPB")

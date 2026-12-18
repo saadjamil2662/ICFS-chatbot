@@ -1,14 +1,23 @@
-import os
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_community.vectorstores import FAISS
+import unittest
+from unittest.mock import Mock, patch
 
-embedding_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-2")
-vector_store = FAISS.load_local("faiss_index", embedding_model, allow_dangerous_deserialization=True)
+from app.retrieval import vectorstore
 
-query = "What is the procedure for encashing a Premium Prize Bond in the event of a death case?"
-docs = vector_store.similarity_search(query, k=8)
 
-for i, doc in enumerate(docs):
-    print(f"--- DOC {i+1} ---")
-    print(doc.page_content)
-    print("---")
+class RetrievalTests(unittest.TestCase):
+    def test_existing_reference_vector_finds_its_own_entry(self):
+        entries, vectors = vectorstore.load_index()
+        self.assertEqual(len(entries), 64)
+        self.assertEqual(len(vectors[0]), 3072)
+
+        model = Mock()
+        model.embed_query.return_value = vectors[0]
+        with patch.object(vectorstore, "get_embeddings_model", return_value=model):
+            result = vectorstore.retrieve_documents(entries[0]["question"], k=1)
+
+        self.assertEqual(result[0].metadata["id"], entries[0]["id"])
+        self.assertTrue(result[0].metadata["source_document"])
+
+
+if __name__ == "__main__":
+    unittest.main()

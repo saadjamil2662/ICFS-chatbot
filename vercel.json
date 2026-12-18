@@ -4,8 +4,8 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.py": {
-      "includeFiles": "backend/faiss_index/**",
-      "excludeFiles": "{backend/data/**,backend/app/ui/**,backend/test_*.py,public/**,forms/**,node_modules/**}",
+      "includeFiles": "backend/{knowledge_base.json,vectors.json.gz}",
+      "excludeFiles": "{backend/data/**,backend/test_*.py,public/**,forms/**,node_modules/**}",
       "maxDuration": 60
     }
   },

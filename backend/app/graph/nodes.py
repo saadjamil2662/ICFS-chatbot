@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel, Field
 from app.graph.state import GraphState
-from app.retrieval.vectorstore import retrieve_documents_with_scores
+from app.retrieval.vectorstore import retrieve_documents
 
 def classify(state: GraphState) -> GraphState:
     question = state["question"].strip()
@@ -51,10 +51,9 @@ Standalone Question:"""
             
         search_query = content.strip() or question
 
-    docs_with_scores = retrieve_documents_with_scores(search_query, k=config.RETRIEVAL_TOP_K)
     return {
         "question": search_query,
-        "retrieved_docs": [doc for doc, _ in docs_with_scores],
+        "retrieved_docs": retrieve_documents(search_query),
     }
 
 
