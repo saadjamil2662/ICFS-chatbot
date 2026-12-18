@@ -60,7 +60,7 @@ class ChatTests(unittest.TestCase):
             metadata={"id": "bond-reference", "source_document": "Prize Bond Reference"},
         )
         model = Mock()
-        model.with_structured_output.return_value.batch.return_value = [nodes.Grade(binary_score="yes")]
+        model.with_structured_output.return_value.invoke.return_value = nodes.Grade(relevant_documents=[1])
         model.invoke.return_value = AIMessage(content="پرائز بانڈ کے بارے میں رہنمائی۔")
 
         with (
@@ -102,6 +102,17 @@ class ChatTests(unittest.TestCase):
             })
         retrieve.assert_called_once_with(question)
         self.assertEqual(result["answer_language"], "Roman Urdu")
+
+    def test_grades_references_in_one_request_in_retrieval_order(self):
+        documents = [Document(page_content=text) for text in ("first", "unrelated", "third")]
+        model = Mock()
+        grader = model.with_structured_output.return_value
+        grader.invoke.return_value = nodes.Grade(relevant_documents=[3, 1, 3, 9])
+        with patch.object(nodes, "ChatGoogleGenerativeAI", return_value=model):
+            result = nodes.grade_docs({"question": "Which entries are relevant?", "retrieved_docs": documents})
+
+        grader.invoke.assert_called_once()
+        self.assertEqual(result["retrieved_docs"], [documents[0], documents[2]])
 
     def test_language_request_without_history_asks_for_a_question(self):
         with patch.object(nodes, "retrieve_documents") as retrieve:
