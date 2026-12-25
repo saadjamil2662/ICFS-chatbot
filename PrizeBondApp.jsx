@@ -46,6 +46,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useT, useLang, LANGS } from "./src/i18n.jsx";
+import FieldOfficesSection, { HEAD_OFFICE } from "./src/FieldOffices.jsx";
+import PrintJourneyButton from "./src/PrintJourneyButton.jsx";
+import DashboardDemo from "./src/DashboardDemo.jsx";
 
 /* ------------------------------------------------------------------ */
 /*  BRAND TOKENS                                                       */
@@ -134,7 +137,7 @@ const PREMIUM_INTAKE_FLOW = [
     icon: FileText,
     desc: "Premium Prize Bonds are registered instruments, so every application is registered here before payment.",
     bullets: [
-      "Documents needed: Cheque / Cash / Payment Order, ID card copy, Account Maintenance Certificate (AMC), and an emergency contact number",
+      "Documents needed: Cheque / Cash / Bank Draft / Payment Order, ID card copy, Account Maintenance Certificate (AMC), and an emergency contact number",
       "Original bonds plus photocopies — 2 signatures are required on every bond",
       "One ID card copy per application form",
       "A separate form is required for each individual denomination",
@@ -157,7 +160,6 @@ const CHEQUE_STEP = {
 
 const ENCASHMENT_NOTE_BULLETS = [
   "Cheque payments are credited to your account — this requires a registered IBAN and a copy of your ID card",
-  "If your account is with an Islamic bank, payment is instead made via your EasyPaisa account or in cash",
 ];
 
 const PREMIUM_SUB = [
@@ -167,10 +169,14 @@ const PREMIUM_SUB = [
     icon: RefreshCw,
     summary: "Redeem your Premium Prize Bond for its full face value.",
     intro:
-      "Premium Prize Bonds can be encashed at full face value through the standard SBP-BSC counter journey: Token, Form, KYC, Registration, Cheque handling, and finally Sale/Encashment authorization.",
+      "Registered investors can encash Premium Prize Bonds at full face value at the office that issued the bonds. Proceeds go to the registered bank account.",
     flow: [
-      ...PREMIUM_INTAKE_FLOW,
-      CHEQUE_STEP,
+      {
+        counter: "Office of Issue",
+        title: "Submit your encashment application",
+        icon: FileText,
+        desc: "Submit the Premium Prize Bond encashment form with your signed original bond and valid identification.",
+      },
       {
         counter: "Counter 26 / 27",
         title: "Premium Bond Services — Encashment",
@@ -179,19 +185,17 @@ const PREMIUM_SUB = [
         bullets: [
           "Counter 26 — Input: your encashment request is entered against the bond",
           "Counter 27 — Authorization: a second officer authorizes and finalizes the payment",
-          ...ENCASHMENT_NOTE_BULLETS,
+          "Proceeds go to the registered bank account.",
         ],
       },
     ],
     documents: [
-      "Original Premium Prize Bond certificate(s), signed twice on the back",
-      "Valid, unexpired CNIC / NICOP of the registered holder",
-      "Account Maintenance Certificate (AMC) for a conventional bank account",
-      "Registered IBAN details for cheque-based encashment",
+      "Original Premium Prize Bond signed on the back",
+      "Valid identification with a legible copy",
+      "Premium Prize Bond encashment form (PPB-2)",
     ],
     notes: [
-      "Encashment is only allowed to the registered holder or their authorized representative, since Premium Prize Bonds are registered instruments.",
-      "A separate application form is required for each denomination you are encashing.",
+      "Confirm any additional document requirements with the office of issue.",
     ],
   },
   {
@@ -260,34 +264,32 @@ const PREMIUM_SUB = [
     key: "lost",
     title: "Lost Bond",
     icon: FileWarning,
-    summary: "Report a lost or stolen bond and request a duplicate.",
+    summary: "Report a lost or stolen bond and request a replacement.",
     intro:
-      "If a Premium Prize Bond certificate is lost, stolen, or destroyed, report it immediately and route a duplicate request through the standard KYC and Registration counters to protect against fraudulent encashment.",
+      "If your Premium Prize Bond is lost or stolen, report it promptly and visit the office of issue in person.",
     flow: [
       {
         counter: "Police",
-        title: "Lodge an FIR",
+        title: "Report the loss to police",
         icon: AlertCircle,
-        desc: "Report the loss at the nearest police station, describing the bond(s) and their numbers if known.",
+        desc: "Get a copy of the First Information Report (FIR) or non-cognizable report (NC).",
       },
-      ...PREMIUM_INTAKE_FLOW,
-      CHEQUE_STEP,
       {
-        counter: "Counter 26 / 27",
-        title: "Duplicate bond issuance",
+        counter: "Office of Issue",
+        title: "Report the loss and request a replacement",
         icon: BadgeDollarSign,
-        desc: "The reported bond number is blocked in SBP-BSC records; after the prescribed verification period, a duplicate is authorized and issued.",
+        desc: "Submit the lost-bond application and your police report. After verification, the office issues a replacement of the same face value with a new bond number in your name.",
       },
     ],
     documents: [
-      "Copy of FIR / police report",
-      "Indemnity Bond on the requisite stamp paper",
+      "Copy of the FIR or NC report",
+      "Lost Premium Prize Bond application form (PPB-7)",
       "Unexpired CNIC of the registered holder",
       "Bond number(s) / purchase receipt, if available",
     ],
     notes: [
       "Reporting the loss promptly reduces the risk of a third party fraudulently encashing the bond.",
-      "The verification/objection period before a duplicate is issued is set by SBP-BSC policy and can vary by denomination.",
+      "Confirm any additional document requirements with the office of issue.",
     ],
   },
   {
@@ -355,7 +357,7 @@ const PREMIUM_SUB = [
     ],
     documents: [
       "Unexpired CNIC / NICOP",
-      "Payment — cash, cheque, or payment order, as accepted by the branch",
+      "Payment — cash, cross cheque, bank draft, or pay order, as accepted by the issuing office",
       "Account Maintenance Certificate (AMC) for a conventional bank account",
       "Duly filled Premium Prize Bonds Application Form (a separate form per denomination)",
     ],
@@ -400,30 +402,27 @@ const NATIONAL_SUB = [
     key: "damaged",
     title: "Damaged Bond",
     icon: FileWarning,
-    summary: "Exchange a torn or defaced bond for a fresh certificate.",
+    summary: "Apply for payment of the face value of a torn or defaced bond.",
     intro:
-      "A National Prize Bond that is torn, defaced, or otherwise damaged — but still identifiable — can be exchanged for a fresh bond of the same denomination and number at Counter 30/31.",
+      "If your National Prize Bond is torn or defaced, present the remaining bond with the prescribed face-value claim form. SBP-BSC verifies the bond before paying its face value.",
     flow: [
-      ...NATIONAL_INTAKE_FLOW,
       {
         counter: "Counter 30 / 31",
-        title: "National Bond Services — Fresh Bond issuance",
+        title: "National Bond Services — Face-value claim",
         icon: BadgeDollarSign,
-        desc: "The damaged bond is examined to confirm the denomination, number, and security features are still verifiable before a replacement is issued.",
+        desc: "Submit the damaged bond and the face-value claim form for review by an authorized officer.",
         bullets: [
-          "Fresh Bonds require the bond number — recorded on the form and entered into the system",
-          "Restamping, dating, and presentation of your cheque/cash plus ID card are all handled at this step",
+          "An approved claim pays the bond’s face value.",
         ],
       },
     ],
     documents: [
       "The damaged / mutilated bond certificate",
       "Unexpired CNIC of the presenter",
-      "Duly filled National Prize Bonds Application Form",
+      "Face-value claim form for mutilated or defaced prize bonds (PBL-1-A)",
     ],
     notes: [
-      "Bonds too badly damaged for the number or denomination to be verified may not be eligible for exchange — this is assessed case-by-case at the counter.",
-      "There is generally no fee for exchanging a genuinely damaged bond, though this may vary by policy.",
+      "The authorized officer checks whether the bond meets the rules, including whether more than half is presented.",
     ],
   },
   {
@@ -508,17 +507,6 @@ const FORMS = [
   { code: "PB-5", title: "Prize Money Claim Application Form (PB-23)", tag: "National", icon: Award, file: "/forms/prize-money-claim-PB-23.pdf" },
   { code: "PB-6", title: "Application for Payment of Face Value of Claim (PBL-1-A)", tag: "General", icon: Receipt, file: "/forms/face-value-claim-PBL-1-A.pdf" },
   { code: "PB-7", title: "Indemnity Form (Lost / Stolen Prize Bond)", tag: "Premium", icon: FileWarning, file: "/forms/indemnity-form.pdf" },
-];
-
-const FIELD_OFFICES = [
-  { city: "Karachi", address: "SBP-BSC Field Office, I.I. Chundrigar Road, Karachi", phone: "021-111-727-273" },
-  { city: "Lahore", address: "SBP-BSC Field Office, Shahrah-e-Quaid-e-Azam, Lahore", phone: "042-111-727-273" },
-  { city: "Islamabad", address: "SBP-BSC Field Office, Jinnah Avenue, Blue Area, Islamabad", phone: "051-111-727-273" },
-  { city: "Peshawar", address: "SBP-BSC Field Office, Saddar Road, Peshawar Cantt", phone: "091-111-727-273" },
-  { city: "Quetta", address: "SBP-BSC Field Office, Jinnah Road, Quetta", phone: "081-111-727-273" },
-  { city: "Multan", address: "SBP-BSC Field Office, Abdali Road, Multan", phone: "061-111-727-273" },
-  { city: "Faisalabad", address: "SBP-BSC Field Office, Susan Road, Faisalabad", phone: "041-111-727-273" },
-  { city: "Sialkot", address: "SBP-BSC Field Office, Paris Road, Sialkot", phone: "052-111-727-273" },
 ];
 
 const NATIONAL_PRIZES = {
@@ -817,6 +805,7 @@ function DetailPage({ item, categoryLabel, breadcrumb, go }) {
       </div>
 
       <p className="text-slate-600 leading-relaxed mb-8 mt-4">{t(item.intro)}</p>
+      <div className="mb-6"><PrintJourneyButton item={item} categoryLabel={categoryLabel} /></div>
 
       {item.flow.length > 0 && (
         <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
@@ -886,29 +875,11 @@ function yesNoQ(id, label, missingLabel, missingNote) {
   return { id, label, type: "yesno", required: true, missingLabel, missingNote };
 }
 
-function BANK_TYPE_QUESTION(blockingForPremium) {
-  return {
-    id: "bankType",
-    label: "Is your receiving bank account with a conventional bank or an Islamic bank?",
-    type: "choice",
-    options: ["Conventional bank", "Islamic bank"],
-    required: true,
-    isBlocking: (a) => blockingForPremium && a === "Islamic bank",
-    missingLabel: "Conventional (non-Islamic) bank account",
-    missingNote:
-      "Premium Prize Bond payouts require a conventional bank account. Open one, or route the payment through a family member's conventional account per branch policy.",
-    infoNote: (a) =>
-      a === "Islamic bank"
-        ? "Your payment will be made via EasyPaisa or cash instead of a direct bank credit."
-        : null,
-  };
-}
-
 const PAYMENT_METHOD_QUESTION = {
   id: "paymentMethod",
   label: "How will you pay?",
   type: "choice",
-  options: ["Cash", "Cheque", "Payment Order"],
+  options: ["Cash", "Cheque"],
   required: true,
   isBlocking: () => false,
   infoNote: (a) =>
@@ -924,27 +895,18 @@ const PAYMENT_METHOD_QUESTION = {
 const JOURNEY_CONFIG = {
   "premium:encashment": {
     questions: [
-      CNIC_QUESTION,
       yesNoQ(
-        "holder",
-        "Is the bond registered in your name as the holder?",
-        "Registered holder / authorization",
-        "Encashment can only be done by the registered holder or an authorized representative with valid documentation."
+        "id",
+        "Do you have valid identification and a legible copy?",
+        "Valid identification and a legible copy",
+        "Bring your original valid identification and a legible copy."
       ),
       yesNoQ(
         "original",
-        "Do you have the original bond certificate, signed twice on the back?",
-        "Original bond certificate (signed twice)",
-        "Bring the original certificate(s) and sign twice on the back of each bond before your visit, if you haven't already."
+        "Do you have the original Premium Prize Bond signed on the back?",
+        "Original Premium Prize Bond signed on the back",
+        "Bring the original bond signed on the back."
       ),
-      yesNoQ(
-        "amc",
-        "Do you have an Account Maintenance Certificate (AMC) from your bank?",
-        "Account Maintenance Certificate (AMC)",
-        "Request an AMC from your bank branch — it confirms your account title and IBAN."
-      ),
-      BANK_TYPE_QUESTION(true),
-      PAYMENT_METHOD_QUESTION,
     ],
   },
   "premium:succession": {
@@ -986,15 +948,15 @@ const JOURNEY_CONFIG = {
       CNIC_QUESTION,
       yesNoQ(
         "fir",
-        "Have you filed an FIR / police report for the lost or stolen bond?",
-        "FIR / police report",
-        "Visit your nearest police station and lodge an FIR describing the bond(s), then bring a copy with you."
+        "Do you have a copy of the FIR or NC report for the lost bond?",
+        "Copy of the FIR or NC report",
+        "Report the loss to the police and bring a copy of the report."
       ),
       yesNoQ(
-        "indemnity",
-        "Do you have an Indemnity Bond on the requisite stamp paper (or can you arrange one)?",
-        "Indemnity Bond on stamp paper",
-        "Prepare an Indemnity Bond on the requisite stamp paper — a legal stationer or lawyer can help draft this."
+        "application",
+        "Have you completed the lost Premium Prize Bond application form?",
+        "Lost Premium Prize Bond application form (PPB-7)",
+        "Complete the PPB-7 form before visiting the office of issue."
       ),
       {
         id: "bondNumbers",
@@ -1042,7 +1004,7 @@ const JOURNEY_CONFIG = {
         "AMC (conventional bank)",
         "Request an AMC from your bank branch before your visit."
       ),
-      PAYMENT_METHOD_QUESTION,
+      { ...PAYMENT_METHOD_QUESTION, options: ["Cash", "Cheque", "Bank Draft", "Payment Order"] },
     ],
   },
   "national:claim": {
@@ -1058,14 +1020,12 @@ const JOURNEY_CONFIG = {
         id: "payoutMethod",
         label: "How would you like to receive the prize money?",
         type: "choice",
-        options: ["Cheque (bank credit)", "Cash", "EasyPaisa (Islamic bank account)"],
+        options: ["Cheque (bank credit)", "Cash"],
         required: true,
         isBlocking: () => false,
         infoNote: (a) =>
           a === "Cheque (bank credit)"
             ? "You'll need a registered IBAN and an ID card copy for a cheque-based bank credit."
-            : a === "EasyPaisa (Islamic bank account)"
-            ? "Islamic bank account holders are paid via EasyPaisa or cash instead of a direct bank credit."
             : "Cash payments are processed immediately at the counter.",
       },
     ],
@@ -1077,7 +1037,7 @@ const JOURNEY_CONFIG = {
         "damaged",
         "Is the bond number and denomination still clearly identifiable on the damaged bond?",
         "Identifiable bond number / denomination",
-        "If the number or denomination can't be read at all, exchange may not be possible — check with the counter staff first."
+        "If the number or denomination cannot be read, ask the field office to review the bond."
       ),
     ],
   },
@@ -1094,14 +1054,12 @@ const JOURNEY_CONFIG = {
         id: "payoutMethod",
         label: "How would you like to receive the encashment amount?",
         type: "choice",
-        options: ["Cheque (bank credit)", "Cash", "EasyPaisa (Islamic bank account)"],
+        options: ["Cheque (bank credit)", "Cash"],
         required: true,
         isBlocking: () => false,
         infoNote: (a) =>
           a === "Cheque (bank credit)"
             ? "You'll need a registered IBAN and an ID card copy for a cheque-based bank credit."
-            : a === "EasyPaisa (Islamic bank account)"
-            ? "Islamic bank account holders are paid via EasyPaisa or cash instead of a direct bank credit."
             : "Cash payments are processed immediately at the counter.",
       },
     ],
@@ -1222,7 +1180,7 @@ function JourneyConfirmStage({ item, categoryLabel, onStart, onViewStatic }) {
           <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> {t("Ask a few quick readiness questions about your documents")}</li>
           <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> {t("Tell you exactly what's missing before you travel to a branch")}</li>
           <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> {t("Walk you through the exact counters to visit, in order")}</li>
-          <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> {t("Generate a Visit Pack summary you can bring with you")}</li>
+          <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /> {t("Generate a Visit Pack you can print or save as a PDF and bring with you")}</li>
         </ul>
       </div>
 
@@ -1529,6 +1487,7 @@ function VisitPackStage({ item, categoryLabel, readiness, onRestart, onViewStati
       )}
 
       <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+        <PrintJourneyButton item={item} categoryLabel={categoryLabel} readiness={readiness} primary />
         <button
           onClick={onRestart}
           className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 transition-colors text-white font-medium rounded-lg px-5 py-2.5 text-sm"
@@ -1745,27 +1704,13 @@ function GuidancePage({ breadcrumb, go }) {
           <ul className="space-y-2.5 text-sm text-slate-700">
             <li className="flex gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />{t("A separate application form is required for each individual bond denomination.")}</li>
             <li className="flex gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />{t("Premium Prize Bond accounts must be held with a conventional (non-Islamic) bank.")}</li>
-            <li className="flex gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />{t("If your account is with an Islamic bank, cheque credits are instead paid via EasyPaisa or cash.")}</li>
+            <li className="flex gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />{t("Confirm available payment methods and bank account requirements with the field office.")}</li>
             <li className="flex gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />{t("Cheque payments need 1 working day to clear; cash payments are processed immediately.")}</li>
           </ul>
         </div>
       </div>
 
-      <h2 className="font-semibold text-[#0b3b26] text-lg mb-4">{t("Field offices")}</h2>
-      <div className="grid sm:grid-cols-2 gap-4">
-        {FIELD_OFFICES.map((o) => (
-          <div key={o.city} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <div className="flex items-center gap-2 mb-2">
-              <MapPin className="w-4 h-4 text-emerald-700 shrink-0" />
-              <p className="font-semibold text-[#0b3b26] text-sm">{o.city}</p>
-            </div>
-            <p className="text-sm text-slate-600 leading-relaxed mb-2">{o.address}</p>
-            <p className="text-sm text-slate-500 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5" /> {o.phone}
-            </p>
-          </div>
-        ))}
-      </div>
+      <FieldOfficesSection />
     </div>
   );
 }
@@ -2295,6 +2240,7 @@ function Header({ go, current }) {
   const nav = [
     { key: "home", label: "Home" },
     { key: "feedback", label: "Complain & Feedback" },
+    { key: "dashboard", label: "Dashboard Demo" },
   ];
   const isActive = (key) => key === current || (key !== "home" && current.startsWith(key));
 
@@ -2387,9 +2333,10 @@ function Footer({ go }) {
         <div>
           <h4 className="text-white font-semibold text-sm mb-4">{t("Contact")}</h4>
           <ul className="space-y-2.5 text-sm">
-            <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 shrink-0" /> 021-111-727-273</li>
-            <li className="flex items-center gap-2.5"><Mail className="w-4 h-4 shrink-0" /> info@sbpbsc.org.pk</li>
-            <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> {t("Field offices in major cities across Pakistan")}</li>
+            <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> {HEAD_OFFICE.address}</li>
+            <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 shrink-0" /> <a href={"tel:" + HEAD_OFFICE.phone.replace(/[^\d+]/g, "")}>{HEAD_OFFICE.phone}</a></li>
+            <li className="flex items-center gap-2.5"><Mail className="w-4 h-4 shrink-0" /> <a href={"mailto:" + HEAD_OFFICE.email}>{HEAD_OFFICE.email}</a></li>
+            <li><button className="underline underline-offset-4" onClick={() => go("guidance")}>{t("All 16 SBP-BSC field offices")}</button></li>
           </ul>
         </div>
 
@@ -2414,7 +2361,7 @@ function Footer({ go }) {
 /*  APP ROOT                                                            */
 /* ------------------------------------------------------------------ */
 
-const PORTAL_PAGES = new Set(["home", "premium", "national", "forms", "guidance", "tax", "feedback"]);
+const PORTAL_PAGES = new Set(["home", "premium", "national", "forms", "guidance", "tax", "feedback", "dashboard"]);
 
 function readPortalRoute() {
   const params = new URLSearchParams(window.location.search);
@@ -2559,6 +2506,10 @@ export default function App() {
 
     case "tax":
       content = <TaxCalculator breadcrumb={[{ label: "Home", page: "home" }, { label: "Tax Calculator" }]} go={go} />;
+      break;
+
+    case "dashboard":
+      content = <DashboardDemo breadcrumb={<Breadcrumb items={[{ label: "Home", page: "home" }, { label: "Dashboard Demo" }]} onNavigate={go} />} />;
       break;
 
     case "feedback":
