@@ -29,6 +29,7 @@ import {
   ScrollText,
   BadgeCheck,
   MessageCircleMore,
+  Star,
   Ticket,
   ClipboardList,
   UserCheck,
@@ -49,6 +50,7 @@ import { useT, useLang, LANGS } from "./src/i18n.jsx";
 import FieldOfficesSection, { HEAD_OFFICE } from "./src/FieldOffices.jsx";
 import PrintJourneyButton from "./src/PrintJourneyButton.jsx";
 import DashboardDemo from "./src/DashboardDemo.jsx";
+import FeedbackForm from "./src/FeedbackForm.jsx";
 
 /* ------------------------------------------------------------------ */
 /*  BRAND TOKENS                                                       */
@@ -1913,22 +1915,35 @@ function TaxCalculator({ breadcrumb, go }) {
   );
 }
 
-function FeedbackPage({ breadcrumb, go }) {
+function FeedbackPage({ mode, go }) {
   const t = useT();
+  const formTitle = mode === "complaint" ? "Submit a Complaint" : "Leave a Review";
+  const breadcrumb = [{ label: "Home", page: "home" }, { label: "Complain & Feedback", page: "feedback" }];
+  if (mode) breadcrumb.push({ label: formTitle });
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
       <Breadcrumb items={breadcrumb} onNavigate={go} />
-      <SectionHeading
-        title="Complain & Feedback"
-        subtitle="Use the State Bank of Pakistan’s official channels for prize bond complaints and feedback."
-      />
-      <a
-        href="https://www.sbp.org.pk/our-operations/consumer-protection"
-        className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-800"
-      >
-        {t("View official complaint guidance")}
-      </a>
+      {mode && (
+        <button type="button" onClick={() => go("feedback")} className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-800 hover:underline">
+          <ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" /> {t("Back to options")}
+        </button>
+      )}
+      <SectionHeading title={mode ? formTitle : "Complain & Feedback"} />
+      <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <p>{t("Demo only. Use sample details to try the forms.")}</p>
+        <a href="https://www.sbp.org.pk/our-operations/consumer-protection" className="mt-2 inline-block font-semibold underline underline-offset-4">
+          {t("View official complaint guidance")}
+        </a>
+      </div>
+      {mode ? (
+        <FeedbackForm key={mode} mode={mode} />
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2">
+          <OptionCard icon={AlertCircle} title="Submit a Complaint" summary="Report an issue with a service, request, or counter visit." onClick={() => go("feedback", "complaint")} />
+          <OptionCard icon={Star} title="Leave a Review / Feedback" summary="Rate the service, response time, and overall experience." onClick={() => go("feedback", "review")} />
+        </div>
+      )}
     </div>
   );
 }
@@ -2366,12 +2381,13 @@ const PORTAL_PAGES = new Set(["home", "premium", "national", "forms", "guidance"
 function readPortalRoute() {
   const params = new URLSearchParams(window.location.search);
   const page = params.get("page");
+  const detailKey = params.get("service");
+  if (page === "feedback" && (detailKey === "complaint" || detailKey === "review")) return { page, detailKey };
   if (PORTAL_PAGES.has(page)) return { page };
 
   const category = page === "journey" ? params.get("category") : page?.replace(/-detail$/, "");
   if (category !== "premium" && category !== "national") return { page: "home" };
 
-  const detailKey = params.get("service");
   const services = category === "premium" ? PREMIUM_SUB : NATIONAL_SUB;
   const service = services.find((item) => item.key === detailKey);
   if (!service) return { page: category };
@@ -2513,7 +2529,7 @@ export default function App() {
       break;
 
     case "feedback":
-      content = <FeedbackPage breadcrumb={[{ label: "Home", page: "home" }]} go={go} />;
+      content = <FeedbackPage mode={detailKey} go={go} />;
       break;
 
     default:

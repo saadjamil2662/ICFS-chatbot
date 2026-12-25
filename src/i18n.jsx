@@ -21,6 +21,14 @@ const STORAGE_KEY = "icfs_lang";
 
 const DICT = {
   ur: {
+    "Demo only. Use sample details to try the forms.": "یہ صرف ایک ڈیمو ہے۔ فارم آزمانے کے لیے فرضی معلومات استعمال کریں۔",
+    "Rate the service, response time, and overall experience.": "سروس، جواب کے وقت اور مجموعی تجربے کی درجہ بندی کریں۔",
+    "Preview complaint": "شکایت کا پیش منظر دیکھیں",
+    "Preview review": "رائے کا پیش منظر دیکھیں",
+    "Complaint preview complete": "شکایت کا پیش منظر مکمل ہوا",
+    "Review preview complete": "رائے کا پیش منظر مکمل ہوا",
+    "Nothing was sent or saved.": "کچھ بھی بھیجا یا محفوظ نہیں کیا گیا۔",
+    "Start another preview": "نیا پیش منظر شروع کریں",
     "Dashboard Demo": "ڈیش بورڈ ڈیمو",
     "This dashboard uses sample data for demonstration.": "یہ ڈیش بورڈ صرف نمائش کے لیے فرضی ڈیٹا استعمال کرتا ہے۔",
     "Office of Issue": "جاری کرنے والا دفتر",
@@ -400,6 +408,14 @@ const DICT = {
   },
 
   roman: {
+    "Demo only. Use sample details to try the forms.": "Yeh sirf demo hai. Forms azmane ke liye farzi maloomat istemal karein.",
+    "Rate the service, response time, and overall experience.": "Service, jawab ke waqt aur majmooi tajurbe ki rating dein.",
+    "Preview complaint": "Complaint ka preview dekhein",
+    "Preview review": "Review ka preview dekhein",
+    "Complaint preview complete": "Complaint ka preview mukammal hua",
+    "Review preview complete": "Review ka preview mukammal hua",
+    "Nothing was sent or saved.": "Kuch bhi bheja ya save nahin kiya gaya.",
+    "Start another preview": "Naya preview shuru karein",
     "Dashboard Demo": "Dashboard Demo",
     "This dashboard uses sample data for demonstration.": "Yeh dashboard sirf demo ke liye namoona data istemal karta hai.",
     "Office of Issue": "Jari karne wala daftar",
